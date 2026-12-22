@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المنبّه — مواقيت وأيام</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Segoe UI',Tahoma,system-ui,sans-serif;
+    background:radial-gradient(circle at 50% -10%,#16283f 0%,#0a0e14 65%);
+    color:#e6edf3;min-height:100vh;padding:20px;
+  }
+  .wrap{max-width:1100px;margin:0 auto}
+
+  /* ===== الهيدر ===== */
+  header{text-align:center;margin-bottom:26px}
+  .clock{
+    font-size:clamp(3rem,11vw,5.5rem);font-weight:800;letter-spacing:2px;
+    font-variant-numeric:tabular-nums;direction:ltr;line-height:1;
+    background:linear-gradient(180deg,#ffffff,#6fe0a0);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .dates{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .pill{
+    background:#161b22;border:1px solid #2d3540;padding:8px 16px;
+    border-radius:999px;font-size:.9rem;color:#c9d1d9;
+  }
+  .pill b{color:#d4af37}
+  .pill.today-pill{
+    background:linear-gradient(135deg,#1f2a18,#16241a);
+    border-color:#6fe0a0;
+  }
+  .pill.today-pill b{color:#6fe0a0;font-weight:800;font-size:1rem}
+
+  /* ===== الشبكة ===== */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
+  .card{
+    background:#161b22;border:1px solid #2d3540;border-radius:16px;
+    padding:18px;display:flex;flex-direction:column;
+  }
+  .card h2{
+    font-size:1.02rem;margin-bottom:14px;display:flex;align-items:center;
+    gap:8px;color:#d4af37;font-weight:700;
+  }
+  .card h2 .badge{
+    margin-inline-start:auto;font-size:.72rem;color:#8b949e;
+    background:#0d1117;border:1px solid #2d3540;padding:3px 10px;border-radius:999px;
+    font-weight:400;
+  }
+
+  /* ===== إدخال المنبه ===== */
+  .row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+  input[type=time],input[type=text],input[type=number],select{
+    background:#0d1117;border:1px solid #2d3540;color:#e6edf3;
+    padding:10px 12px;border-radius:10px;font-family:inherit;font-size:.95rem;
+    outline:none;min-width:0;
+  }
+  input:focus,select:focus{border-color:#2ecc71}
+  input[type=time]{width:130px;direction:ltr;text-align:center}
+  input[type=text]{flex:1}
+  button{
+    background:#2ecc71;color:#04220f;border:none;padding:10px 18px;
+    border-radius:10px;font-family:inherit;font-weight:700;font-size:.95rem;
+    cursor:pointer;transition:.15s;
+  }
+  button:hover{background:#3fdd84}
+  button.ghost{background:#0d1117;color:#c9d1d9;border:1px solid #2d3540}
+  button.ghost:hover{background:#1c2530}
+  button.danger{background:#e74c3c;color:#fff}
+  button.danger:hover{background:#ff5b49}
+  button.small{padding:6px 10px;font-size:.78rem;border-radius:8px}
+
+  /* ===== قائمة المنبهات ===== */
+  .alarm{
+    display:flex;align-items:center;gap:10px;background:#0d1117;
+    border:1px solid #2d3540;border-radius:12px;padding:12px 14px;margin-bottom:8px;
+    transition:.2s;
+  }
+  .alarm.off{opacity:.45}
+  .alarm .t{font-size:1.5rem;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums;color:#6fe0a0}
+  .alarm .info{flex:1;min-width:0}
+  .alarm .lbl{font-size:.88rem;color:#e6edf3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .alarm .sound{font-size:.72rem;color:#8b949e;margin-top:2px}
+  .alarm .acts{display:flex;gap:6px;flex-wrap:wrap}
+
+  .empty{color:#6e7681;font-size:.85rem;text-align:center;padding:18px 0}
+
+  /* ===== المؤقت ===== */
+  .timer-display{
+    font-size:2.8rem;font-weight:800;text-align:center;direction:ltr;
+    font-variant-numeric:tabular-nums;color:#6fe0a0;margin:6px 0 14px;
+    letter-spacing:2px;
+  }
+  .timer-inputs{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .timer-inputs input{width:80px;text-align:center}
+  .timer-inputs span{color:#8b949e;font-size:.85rem}
+  .timer-actions{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+  .timer-controls{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+  .timer-controls select{flex:1;min-width:150px}
+
+  /* ===== الجدول الشهري ===== */
+  .today-info{
+    display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
+    margin-bottom:16px;padding:12px;background:#0d1117;
+    border-radius:12px;border:1px solid #2d3540;
+  }
+  .today-info .seg{font-size:.9rem;color:#8b949e}
+  .today-info .seg b{color:#6fe0a0;font-weight:700}
+  .today-info .seg.day b{color:#d4af37}
+
+  .calendar-wrap{overflow-x:auto;margin-bottom:14px}
+  .hijri-calendar{
+    width:100%;border-collapse:separate;border-spacing:6px;
+    table-layout:fixed;min-width:560px;
+  }
+  .hijri-calendar thead th{
+    padding:10px 4px;font-size:.78rem;color:#d4af37;font-weight:700;
+    text-align:center;background:#0d1117;border-radius:10px;
+    border:1px solid #2d3540;
+  }
+  .hijri-calendar td{
+    padding:10px 4px;text-align:center;background:#0d1117;
+    border:1px solid #2d3540;border-radius:12px;
+    vertical-align:top;height:74px;position:relative;transition:.2s;
+  }
+  .hijri-calendar td.empty{background:transparent;border-color:transparent}
+  .hijri-calendar td .day-num{
+    font-size:1.05rem;font-weight:700;color:#c9d1d9;direction:ltr;
+  }
+  .hijri-calendar td.fasting{
+    background:linear-gradient(145deg,#1f2a18,#16241a);
+    border-color:#6fe0a0;
+  }
+  .hijri-calendar td.fasting .day-num{color:#6fe0a0}
+  .hijri-calendar td.today{
+    border:2px solid #d4af37;
+    box-shadow:0 0 14px rgba(212,175,55,.45);
+  }
+  .hijri-calendar td.today .day-num{color:#d4af37;font-size:1.15rem}
+  .fast-badges{
+    display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:6px;
+  }
+  .fast-badge{
+    font-size:.62rem;background:#0d1117;color:#6fe0a0;
+    padding:2px 5px;border-radius:4px;border:1px solid #2d3540;
+    line-height:1;white-space:nowrap;
+  }
+
+  .legend{
+    display:flex;gap:16px;flex-wrap:wrap;justify-content:center;
+    font-size:.78rem;color:#8b949e;margin-top:8px;
+    padding-top:12px;border-top:1px dashed #2d3540;
+  }
+  .legend-item{display:flex;align-items:center;gap:6px}
+  .legend-dot{width:12px;height:12px;border-radius:4px;display:inline-block}
+  .legend-dot.fasting{background:linear-gradient(145deg,#1f2a18,#16241a);border:1px solid #6fe0a0}
+  .legend-dot.today{background:#0d1117;border:2px solid #d4af37}
+
+  /* ===== عناصر المناسبات ===== */
+  .events-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
+  .item{
+    display:flex;align-items:center;gap:12px;padding:12px 14px;
+    background:#0d1117;border:1px solid #2d3540;border-radius:12px;
+    transition:.2s;
+  }
+  .item:hover{border-color:#d4af37}
+  .item .ic{font-size:1.4rem;width:32px;text-align:center;flex-shrink:0}
+  .item .body{flex:1;min-width:0}
+  .item .name{font-size:.94rem;font-weight:600;color:#e6edf3}
+  .item .meta{font-size:.76rem;color:#8b949e;margin-top:3px}
+  .item .count{
+    font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px;
+    background:#1a2d1f;color:#6fe0a0;white-space:nowrap;flex-shrink:0;
+  }
+  .item .count.soon{background:#2d2410;color:#d4af37}
+  .item .count.today{background:#2ecc71;color:#04220f}
+
+  /* ===== المودال ===== */
+  .overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(5px);
+    display:flex;align-items:center;justify-content:center;z-index:100;
+  }
+  .overlay.hidden{display:none}
+  .modal{
+    background:#161b22;border:1px solid #d4af37;border-radius:22px;
+    padding:34px 28px;text-align:center;max-width:340px;width:90%;
+    box-shadow:0 0 60px rgba(212,175,55,.25);
+  }
+  .modal-icon{font-size:3.4rem;animation:shake .5s infinite}
+  @keyframes shake{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
+  .modal h3{font-size:1.3rem;margin:12px 0 6px;color:#d4af37}
+  .modal p{color:#8b949e;font-size:.9rem;margin-bottom:22px;direction:ltr}
+  .modal button{width:100%;padding:13px;font-size:1rem}
+
+  .note{font-size:.72rem;color:#6e7681;margin-top:auto;padding-top:12px;line-height:1.5}
+
+  /* ===== قسم مخصص عريض ===== */
+  .full{grid-column:1 / -1}
+
+  /* ===== إعداد الصوت ===== */
+  .sound-upload{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .sound-upload label{
+    background:#0d1117;border:1px dashed #2d3540;padding:8px 14px;
+    border-radius:10px;font-size:.82rem;color:#8b949e;cursor:pointer;transition:.15s;
+  }
+  .sound-upload label:hover{border-color:#2ecc71;color:#6fe0a0}
+  .sound-upload input[type=file]{display:none}
+  .sound-name{font-size:.78rem;color:#6fe0a0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== الهيدر ===== -->
+  <header>
+    <div class="clock" id="clock">00:00:00</div>
+    <div class="dates">
+      <div class="pill">🗓️ ميلادي: <b id="gDate">—</b></div>
+      <div class="pill">🌙 هجري: <b id="hDate">—</b></div>
+      <div class="pill today-pill">📅 اليوم: <b id="weekdayDate">—</b></div>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <!-- ===== المنبهات ===== -->
+    <div class="card">
+      <h2>⏰ المنبهات <span class="badge" id="nextAlarmBadge">لا يوجد</span></h2>
+
+      <div class="sound-upload" style="margin-bottom:10px">
+        <label for="soundFile">🎵 اختر صوتاً من جهازك</label>
+        <input type="file" id="soundFile" accept="audio/*">
+        <span class="sound-name" id="soundName">الصوت الافتراضي (جرس)</span>
+      </div>
+      <audio id="soundPreview" style="display:none"></audio>
+
+      <div class="row">
+        <input type="time" id="alarmTime" value="07:00">
+        <input type="text" id="alarmLabel" placeholder="اسم المنبه (اختياري)" maxlength="30">
+        <button id="addAlarmBtn">إضافة</button>
+      </div>
+      <div id="alarmList"></div>
+      <div class="note">🔊 الصوت المختار يُحفظ على جهازك فقط (IndexedDB) ولا يُرسل لأي خادم.</div>
+    </div>
+
+    <!-- ===== المؤقت ===== -->
+    <div class="card">
+      <h2>⏳ مؤقت العد التنازلي</h2>
+      <div class="timer-display" id="timerDisplay">00:00</div>
+      <div class="timer-inputs">
+        <input type="number" id="timerMin" value="5" min="0" max="999">
+        <span>دقيقة</span>
+        <input type="number" id="timerSec" value="0" min="0" max="59">
+        <span>ثانية</span>
+      </div>
+      <div class="timer-actions">
+        <button id="startTimerBtn">تشغيل</button>
+        <button class="ghost" id="pauseTimerBtn">إيقاف مؤقت</button>
+        <button class="ghost" id="resetTimerBtn">تصفير</button>
+      </div>
+      <div class="timer-controls">
+        <select id="timerSound">
+          <option value="default">🔔 صوت افتراضي</option>
+          <option value="custom">🎵 الصوت المخصص</option>
+        </select>
+        <span style="font-size:.78rem;color:#8b949e">صوت انتهاء المؤقت</span>
+      </div>
+      <div class="note">⏱️ المؤقت يعمل طالما الصفحة مفتوحة.</div>
+    </div>
+
+    <!-- ===== الجدول الشهري لسنن الصيام ===== -->
+    <div class="card full">
+      <h2>🤲 سنن الصيام — <span id="hijriMonthTitle" style="color:#6fe0a0;font-weight:700">—</span>
+        <span class="badge" id="fastCountBadge"></span>
+      </h2>
+
+      <div class="today-info">
+        <span class="seg day">نحن اليوم في <b id="weekdayDisplay">—</b></span>
+        <span class="seg">•</span>
+        <span class="seg">هجري: <b id="hijriTodayDisplay">—</b></span>
+        <span class="seg">•</span>
+        <span class="seg">ميلادي: <b id="gregTodayDisplay">—</b></span>
+      </div>
+
+      <div class="calendar-wrap">
+        <table class="hijri-calendar" id="hijriCalendar"></table>
+      </div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="legend-dot fasting"></span> يوم صيام مسنون</span>
+        <span class="legend-item"><span class="legend-dot today"></span> اليوم</span>
+        <span class="legend-item">🌕 الأيام البيض</span>
+        <span class="legend-item">🕋 عاشوراء</span>
+        <span class="legend-item">🤲 عرفة</span>
+        <span class="legend-item">✨ ست من شوال</span>
+      </div>
+
+      <div class="note">
+        💡 الأيام الملوّنة بالأخضر هي أيام يُسنّ صيامها. التواريخ الهجرية تقديرية حسب تقويم أم القرى وقد تختلف بيوم واحد.
+      </div>
+    </div>
+
+    <!-- ===== المناسبات الإسلامية ===== -->
+    <div class="card full">
+      <h2>🕌 المناسبات الإسلامية القادمة</h2>
+      <div class="events-grid" id="eventList"></div>
+      <div class="note">⚠️ التواريخ الهجرية تقديرية حسب تقويم أم القرى.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===== مودال الرنين ===== -->
+<div class="overlay hidden" id="overlay">
+  <div class="modal">
+    <div class="modal-icon">🔔</div>
+    <h3 id="modalTitle">المنبّه!</h3>
+    <p id="modalSub"></p>
+    <button id="stopBtn">إيقاف الرنين</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   0) IndexedDB لحفظ الصوت المخصص محلياً
+   ============================================================ */
+const DB_NAME = 'alarmDB';
+const STORE_NAME = 'sounds';
+let db = null;
+
+function openDB(){
+  return new Promise((resolve, reject) => {
+    if(db) return resolve(db);
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => {
+      const d = req.result;
+      if(!d.objectStoreNames.contains(STORE_NAME)){
+        d.createObjectStore(STORE_NAME, {keyPath:'id'});
+      }
+    };
+    req.onsuccess = () => { db = req.result; resolve(db); };
+    req.onerror = () => reject(req.error);
+  });
+}
+async function saveSound(id, blob, name){
+  const d = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = d.transaction(STORE_NAME, 'readwrite');
+    tx.objectStore(STORE_NAME).put({id, blob, name});
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+  });
+}
+async function getSound(id){
+  const d = await openDB();
+  return new Promise((resolve, reject) => {
+    const tx = d.transaction(STORE_NAME, 'readonly');
+    const req = tx.objectStore(STORE_NAME).get(id);
+    req.onsuccess = () => resolve(req.result || null);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+/* ============================================================
+   1) محرّك الصوت
+   ============================================================ */
+let audioCtx = null, ringTimer = null, customAudioEl = null;
+
+function getCtx(){
+  if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+window.addEventListener('pointerdown', () => { try{ getCtx(); }catch(e){} }, {once:true});
+
+function beep(t, freq, dur, vol){
+  const ctx = getCtx();
+  const o = ctx.createOscillator(), g = ctx.createGain();
+  o.type = 'sine'; o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(ctx.destination);
+  o.start(t); o.stop(t + dur + 0.05);
+}
+function ringOnce(){
+  const ctx = getCtx(), t = ctx.currentTime;
+  for(let i = 0; i < 4; i++){
+    beep(t + i*0.34, 880, 0.20, 0.28);
+    beep(t + i*0.34 + 0.14, 1180, 0.13, 0.20);
+  }
+}
+function startRingDefault(){
+  stopRing();
+  ringOnce();
+  ringTimer = setInterval(ringOnce, 1700);
+}
+async function startRingCustom(){
+  stopRing();
+  if(customAudioEl){ try{ customAudioEl.pause(); customAudioEl.currentTime = 0; }catch(e){} }
+  const snd = await getSound('custom');
+  if(!snd || !snd.blob){ startRingDefault(); return; }
+  const url = URL.createObjectURL(snd.blob);
+  if(!customAudioEl) customAudioEl = document.getElementById('soundPreview');
+  customAudioEl.src = url;
+  customAudioEl.loop = true;
+  customAudioEl.volume = 1;
+  try{ await customAudioEl.play(); }catch(e){}
+  ringTimer = setInterval(async () => {
+    if(customAudioEl.paused){ try{ await customAudioEl.play(); }catch(e){} }
+  }, 3000);
+}
+function stopRing(){
+  if(ringTimer){ clearInterval(ringTimer); ringTimer = null; }
+  if(customAudioEl){ try{ customAudioEl.pause(); customAudioEl.currentTime = 0; }catch(e){} }
+}
+
+/* ============================================================
+   2) أدوات التاريخ
+   ============================================================ */
+const HIJRI_MONTHS = ['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى',
+                      'جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
+
+const hijriNumericFmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',
+  {day:'numeric', month:'numeric', year:'numeric'});
+const hijriArFmt = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',
+  {day:'numeric', month:'long', year:'numeric'});
+const gregArFmt = new Intl.DateTimeFormat('ar-EG-u-nu-latn',
+  {day:'numeric', month:'long', year:'numeric'});
+const weekArFmt = new Intl.DateTimeFormat('ar-EG', {weekday:'long'});
+
+function hijriParts(date){
+  const out = {};
+  for(const p of hijriNumericFmt.formatToParts(date)){
+    if(p.type === 'year' || p.type === 'month' || p.type === 'day'){
+      out[p.type] = parseInt(p.value, 10);
+    }
+  }
+  return out;
+}
+
+const fmtHijri = d => hijriArFmt.format(d);
+const fmtGreg  = d => gregArFmt.format(d);
+const fmtWeek  = d => weekArFmt.format(d);
+
+function daysUntil(date){
+  const a = new Date(); a.setHours(0,0,0,0);
+  const b = new Date(date); b.setHours(0,0,0,0);
+  return Math.round((b - a) / 86400000);
+}
+function countdownLabel(days){
+  if(days === 0) return {text:'اليوم', cls:'today'};
+  if(days === 1) return {text:'غداً', cls:'soon'};
+  if(days <= 7)  return {text:`بعد ${days} أيام`, cls:'soon'};
+  return {text:`بعد ${days} يوم`, cls:''};
+}
+function nextHijriOccurrence(targetMonth, targetDay){
+  const today = new Date(); today.setHours(0,0,0,0);
+  for(let i = 0; i <= 400; i++){
+    const d = new Date(today);
+    d.setDate(d.getDate() + i);
+    const hp = hijriParts(d);
+    if(hp.month === targetMonth && hp.day === targetDay) return d;
+  }
+  return null;
+}
+
+/* ============================================================
+   3) الساعة والتواريخ
+   ============================================================ */
+function updateClock(){
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2,'0');
+  const mm = String(now.getMinutes()).padStart(2,'0');
+  const ss = String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('clock').textContent = `${hh}:${mm}:${ss}`;
+}
+
+function renderDates(){
+  const now = new Date();
+  document.getElementById('gDate').textContent = fmtGreg(now);
+  document.getElementById('hDate').textContent = fmtHijri(now) + ' هـ';
+  document.getElementById('weekdayDate').textContent = fmtWeek(now);
+}
+
+/* ============================================================
+   4) المنبهات
+   ============================================================ */
+let alarms = [];
+const rungKeys = new Set();
+
+function loadAlarms(){
+  try{ alarms = JSON.parse(localStorage.getItem('alarms') || '[]'); }
+  catch(e){ alarms = []; }
+  alarms.forEach(a => { if(!a.sound) a.sound = 'default'; });
+}
+function saveAlarms(){ localStorage.setItem('alarms', JSON.stringify(alarms)); }
+
+async function renderAlarms(){
+  const box = document.getElementById('alarmList');
+  if(!alarms.length){
+    box.innerHTML = '<div class="empty">لا توجد منبهات بعد — أضف أول منبه 👆</div>';
+  } else {
+    alarms.sort((a,b) => a.time.localeCompare(b.time));
+    const customSnd = await getSound('custom');
+    const customName = customSnd ? customSnd.name : null;
+
+    box.innerHTML = alarms.map(a => {
+      const sndLabel = a.sound === 'custom'
+        ? (customName ? `🎵 ${escapeHtml(customName)}` : '🎵 صوت مخصص (غير متوفر)')
+        : '🔔 جرس افتراضي';
+      return `
+      <div class="alarm ${a.enabled ? '' : 'off'}">
+        <div class="t">${a.time}</div>
+        <div class="info">
+          <div class="lbl">${a.label ? escapeHtml(a.label) : 'منبه'}</div>
+          <div class="sound">${sndLabel}</div>
+        </div>
+        <div class="acts">
+          <button class="ghost small" data-toggle="${a.id}">${a.enabled ? 'إيقاف' : 'تشغيل'}</button>
+          <button class="danger small" data-del="${a.id}">حذف</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  updateNextAlarmBadge();
+}
+
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function addAlarm(){
+  const timeEl  = document.getElementById('alarmTime');
+  const labelEl = document.getElementById('alarmLabel');
+  if(!timeEl.value) return;
+  const soundChoice = document.getElementById('soundName').dataset.hasCustom === '1'
+    ? 'custom' : 'default';
+  alarms.push({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+    time: timeEl.value,
+    label: labelEl.value.trim(),
+    sound: soundChoice,
+    enabled: true
+  });
+  saveAlarms();
+  renderAlarms();
+  labelEl.value = '';
+}
+
+function updateNextAlarmBadge(){
+  const badge = document.getElementById('nextAlarmBadge');
+  const now = new Date();
+  let best = null;
+  alarms.filter(a => a.enabled).forEach(a => {
+    const [h, m] = a.time.split(':').map(Number);
+    const t = new Date(now);
+    t.setHours(h, m, 0, 0);
+    if(t <= now) t.setDate(t.getDate() + 1);
+    if(!best || t < best.t) best = {t, alarm: a};
+  });
+  if(!best){ badge.textContent = 'لا يوجد'; return; }
+  const diff = Math.floor((best.t - now) / 1000);
+  const hrs = Math.floor(diff / 3600);
+  const mins = Math.floor((diff % 3600) / 60);
+  badge.textContent = hrs > 0 ? `بعد ${hrs}س ${mins}د` : `بعد ${mins} دقيقة`;
+}
+
+function checkAlarms(now){
+  const hh = String(now.getHours()).padStart(2,'0');
+  const mm = String(now.getMinutes()).padStart(2,'0');
+  const timeStr = `${hh}:${mm}`;
+  const dayKey = now.toDateString();
+
+  alarms.forEach(a => {
+    if(!a.enabled || a.time !== timeStr) return;
+    const key = `${a.id}|${dayKey}|${timeStr}`;
+    if(rungKeys.has(key)) return;
+    rungKeys.add(key);
+    triggerAlarm(a.label || 'منبه', a.time, a.sound);
+  });
+}
+
+/* ============================================================
+   5) إطلاق الرنين
+   ============================================================ */
+function triggerAlarm(title, subtitle, soundType){
+  document.getElementById('modalTitle').textContent = '🔔 ' + title;
+  document.getElementById('modalSub').textContent = subtitle || '';
+  document.getElementById('overlay').classList.remove('hidden');
+  if(soundType === 'custom') startRingCustom();
+  else startRingDefault();
+}
+document.getElementById('stopBtn').addEventListener('click', () => {
+  stopRing();
+  document.getElementById('overlay').classList.add('hidden');
+});
+
+/* ============================================================
+   6) رفع الصوت المخصص
+   ============================================================ */
+document.getElementById('soundFile').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if(!file) return;
+  const nameEl = document.getElementById('soundName');
+  nameEl.textContent = '⏳ جاري الحفظ...';
+  try{
+    await saveSound('custom', file, file.name);
+    nameEl.textContent = `✅ ${file.name}`;
+    nameEl.dataset.hasCustom = '1';
+    const url = URL.createObjectURL(file);
+    const preview = document.getElementById('soundPreview');
+    preview.src = url;
+    preview.volume = 0.5;
+    try{ await preview.play(); }catch(e){}
+    setTimeout(() => { try{ preview.pause(); preview.currentTime = 0; }catch(e){} }, 2000);
+    renderAlarms();
+  }catch(err){
+    nameEl.textContent = '❌ فشل الحفظ';
+    console.error(err);
+  }
+});
+
+/* ============================================================
+   7) المؤقت
+   ============================================================ */
+let timerInterval = null, timerRemaining = 0, timerRunning = false;
+
+function renderTimer(){
+  const m = Math.floor(timerRemaining / 60);
+  const s = timerRemaining % 60;
+  document.getElementById('timerDisplay').textContent =
+    `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+}
+function startTimer(){
+  if(timerRunning) return;
+  if(timerRemaining <= 0){
+    const mins = parseInt(document.getElementById('timerMin').value, 10) || 0;
+    const secs = parseInt(document.getElementById('timerSec').value, 10) || 0;
+    timerRemaining = mins * 60 + secs;
+  }
+  if(timerRemaining <= 0) return;
+  timerRunning = true;
+  timerInterval = setInterval(() => {
+    timerRemaining--;
+    renderTimer();
+    if(timerRemaining <= 0){
+      clearInterval(timerInterval); timerInterval = null; timerRunning = false;
+      const sndType = document.getElementById('timerSound').value;
+      triggerAlarm('انتهى المؤقت', '00:00', sndType);
+    }
+  }, 1000);
+}
+function pauseTimer(){
+  if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
+  timerRunning = false;
+}
+function resetTimer(){ pauseTimer(); timerRemaining = 0; renderTimer(); }
+
+/* ============================================================
+   8) الجدول الشهري الهجري + سنن الصيام
+   ============================================================ */
+function fastingReason(day, month, weekday){
+  // weekday: 0=أحد، 1=اثنين، ... 6=سبت
+  const reasons = [];
+  if(weekday === 1) reasons.push({emoji:'📆', label:'الاثنين'});
+  if(weekday === 4) reasons.push({emoji:'📆', label:'الخميس'});
+  if(day === 13 || day === 14 || day === 15) reasons.push({emoji:'🌕', label:'البيض'});
+  if(month === 1 && (day === 9 || day === 10)) reasons.push({emoji:'🕋', label:'عاشوراء'});
+  if(month === 12 && day === 9) reasons.push({emoji:'🤲', label:'عرفة'});
+  if(month === 10 && day >= 2 && day <= 7) reasons.push({emoji:'✨', label:'شوال'});
+  return reasons;
+}
+
+function renderHijriCalendar(){
+  const today = new Date(); today.setHours(0,0,0,0);
+  const hp = hijriParts(today);
+  const todayDay = hp.day;
+  const todayMonth = hp.month;
+  const todayYear = hp.year;
+  const todayWeekday = today.getDay();   // 0=أحد ... 6=سبت
+
+  const monthName = HIJRI_MONTHS[todayMonth - 1];
+
+  // عنوان الشهر
+  document.getElementById('hijriMonthTitle').textContent = `${monthName} ${todayYear} هـ`;
+
+  // معلومات اليوم
+  document.getElementById('weekdayDisplay').textContent = fmtWeek(today);
+  document.getElementById('hijriTodayDisplay').textContent = `${todayDay} ${monthName} ${todayYear} هـ`;
+  document.getElementById('gregTodayDisplay').textContent = fmtGreg(today);
+
+  // يوم الأسبوع لأول يوم في الشهر الهجري
+  // نرجع (todayDay - 1) أيام من اليوم
+  const day1Weekday = ((todayWeekday - (todayDay - 1)) % 7 + 7) % 7;
+
+  // عدد أيام الشهر (29 أو 30)
+  let daysInMonth = 29;
+  for(let testDay = 30; testDay >= 29; testDay--){
+    const testDate = new Date(today);
+    testDate.setDate(today.getDate() + (testDay - todayDay));
+    const thp = hijriParts(testDate);
+    if(thp.month === todayMonth && thp.year === todayYear){
+      daysInMonth = testDay;
+      break;
+    }
+  }
+
+  // رؤوس الأعمدة (RTL: السبت أولاً ثم الأحد ... الجمعة)
+  const weekdayNames = ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+  // JS getDay: 6=السبت → عمود 0، 0=الأحد → عمود 1، ... 5=الجمعة → عمود 6
+  const jsDayToCol = jd => (jd + 1) % 7;
+
+  // بداية الشبكة
+  let html = '<thead><tr>';
+  weekdayNames.forEach(w => html += `<th>${w}</th>`);
+  html += '</tr></thead><tbody><tr>';
+
+  // خلايا فارغة قبل أول يوم
+  const startCol = jsDayToCol(day1Weekday);
+  for(let i = 0; i < startCol; i++) html += '<td class="empty"></td>';
+
+  let col = startCol;
+  let fastingCount = 0;
+
+  for(let d = 1; d <= daysInMonth; d++){
+    const weekday = (day1Weekday + d - 1) % 7;
+    const reasons = fastingReason(d, todayMonth, weekday);
+    const isToday = d === todayDay;
+    const cls = [];
+    if(reasons.length){ cls.push('fasting'); fastingCount++; }
+    if(isToday) cls.push('today');
+
+    const badgesHtml = reasons.length
+      ? `<div class="fast-badges">${reasons.map(r => `<span class="fast-badge" title="${r.label}">${r.emoji} ${r.label}</span>`).join('')}</div>`
+      : '';
+
+    html += `<td class="${cls.join(' ')}">
+      <div class="day-num">${d}</div>
+      ${badgesHtml}
+    </td>`;
+
+    col++;
+    if(col === 7 && d < daysInMonth){
+      html += '</tr><tr>';
+      col = 0;
+    }
+  }
+  // إكمال الصف الأخير
+  while(col < 7){ html += '<td class="empty"></td>'; col++; }
+  html += '</tr></tbody>';
+
+  document.getElementById('hijriCalendar').innerHTML = html;
+  document.getElementById('fastCountBadge').textContent = `${fastingCount} يوم صيام مسنون`;
+}
+
+/* ============================================================
+   9) المناسبات الإسلامية (بدون المولد النبوي)
+   ============================================================ */
+const EVENTS = [
+  { m:1,  d:1,  name:'رأس السنة الهجرية',            icon:'🌙' },
+  { m:1,  d:10, name:'يوم عاشوراء',                  icon:'🤲' },
+  { m:7,  d:27, name:'الإسراء والمعراج',              icon:'✨' },
+  { m:8,  d:15, name:'ليلة النصف من شعبان',           icon:'🌕' },
+  { m:9,  d:1,  name:'بداية شهر رمضان',               icon:'🌙' },
+  { m:9,  d:27, name:'ليلة القدر (المرجّحة)',         icon:'⭐' },
+  { m:10, d:1,  name:'عيد الفطر المبارك',             icon:'🎉' },
+  { m:12, d:9,  name:'يوم عرفة',                      icon:'🤍' },
+  { m:12, d:10, name:'عيد الأضحى المبارك',            icon:'🐏' },
+];
+
+function renderEvents(){
+  const box = document.getElementById('eventList');
+
+  const list = EVENTS.map(ev => {
+    const date = nextHijriOccurrence(ev.m, ev.d);
+    return date ? { ...ev, date, days: daysUntil(date) } : null;
+  }).filter(Boolean).sort((a,b) => a.days - b.days);
+
+  box.innerHTML = list.map(ev => {
+    const cd = countdownLabel(ev.days);
+    return `
+      <div class="item">
+        <div class="ic">${ev.icon}</div>
+        <div class="body">
+          <div class="name">${ev.name}</div>
+          <div class="meta">${ev.d} ${HIJRI_MONTHS[ev.m - 1]} • ${fmtGreg(ev.date)}</div>
+        </div>
+        <div class="count ${cd.cls}">${cd.text}</div>
+      </div>`;
+  }).join('');
+}
+
+/* ============================================================
+   10) التهيئة والتحديث
+   ============================================================ */
+function refreshDayData(){
+  renderDates();
+  renderHijriCalendar();
+  renderEvents();
+}
+
+async function init(){
+  await openDB();
+  loadAlarms();
+
+  try{
+    const snd = await getSound('custom');
+    const nameEl = document.getElementById('soundName');
+    if(snd){
+      nameEl.textContent = `✅ ${snd.name}`;
+      nameEl.dataset.hasCustom = '1';
+    }
+  }catch(e){}
+
+  await renderAlarms();
+  refreshDayData();
+  renderTimer();
+  updateClock();
+
+  // الساعة + فحص المنبهات كل ثانية
+  setInterval(() => {
+    const now = new Date();
+    updateClock();
+    checkAlarms(now);
+    updateNextAlarmBadge();
+  }, 1000);
+
+  // تحديث بيانات الأيام كل دقيقة
+  setInterval(refreshDayData, 60000);
+}
+
+/* ===== ربط الأزرار ===== */
+document.getElementById('addAlarmBtn').addEventListener('click', addAlarm);
+document.getElementById('alarmLabel').addEventListener('keydown', e => {
+  if(e.key === 'Enter') addAlarm();
+});
+
+document.getElementById('alarmList').addEventListener('click', e => {
+  const toggleId = e.target.dataset.toggle;
+  const delId = e.target.dataset.del;
+  if(toggleId){
+    const a = alarms.find(x => x.id === toggleId);
+    if(a){ a.enabled = !a.enabled; saveAlarms(); renderAlarms(); }
+  }
+  if(delId){
+    alarms = alarms.filter(x => x.id !== delId);
+    saveAlarms();
+    renderAlarms();
+  }
+});
+
+document.getElementById('startTimerBtn').addEventListener('click', startTimer);
+document.getElementById('pauseTimerBtn').addEventListener('click', pauseTimer);
+document.getElementById('resetTimerBtn').addEventListener('click', resetTimer);
+
+init();
+</script>
+</body>
+</html>
