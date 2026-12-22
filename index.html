@@ -13,7 +13,6 @@
   }
   .wrap{max-width:1100px;margin:0 auto}
 
-  /* ===== الهيدر ===== */
   header{text-align:center;margin-bottom:26px}
   .clock{
     font-size:clamp(3rem,11vw,5.5rem);font-weight:800;letter-spacing:1px;
@@ -37,7 +36,6 @@
   }
   .pill.today-pill b{color:#6fe0a0;font-weight:800;font-size:1rem}
 
-  /* ===== الشبكة ===== */
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:18px}
   .card{
     background:#161b22;border:1px solid #2d3540;border-radius:16px;
@@ -53,7 +51,6 @@
     font-weight:400;
   }
 
-  /* ===== نموذج الوقت بنمط v-clock ===== */
   .time-form{
     display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;justify-content:center;
   }
@@ -88,6 +85,29 @@
   }
   .period-select:focus{border-color:#d4af37}
 
+  /* ===== شريط العد التنازلي ===== */
+  .countdown-bar{
+    background:linear-gradient(135deg,#1a2d1f,#16241a);
+    border:1px solid #6fe0a0;border-radius:12px;
+    padding:14px 16px;margin-bottom:14px;text-align:center;
+  }
+  .countdown-bar .lbl{
+    font-size:.78rem;color:#8b949e;margin-bottom:6px;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .countdown-bar .time{
+    font-size:1.6rem;font-weight:800;color:#6fe0a0;
+    direction:ltr;font-variant-numeric:tabular-nums;
+    letter-spacing:2px;line-height:1;
+  }
+  .countdown-bar .sub{
+    font-size:.72rem;color:#8b949e;margin-top:6px;
+  }
+  .countdown-bar.empty{
+    background:#0d1117;border-color:#2d3540;
+  }
+  .countdown-bar.empty .time{color:#6e7681;font-size:1.2rem}
+
   /* ===== صف الصوت ===== */
   .sound-row{
     display:flex;gap:8px;align-items:center;flex-wrap:wrap;
@@ -109,7 +129,6 @@
   }
   .sound-row .icon-btn:hover{background:#2ecc71;color:#04220f}
 
-  /* ===== حقول عامة ===== */
   input[type=text]{
     background:#0d1117;border:1px solid #2d3540;color:#e6edf3;
     padding:10px 12px;border-radius:10px;font-family:inherit;font-size:.95rem;
@@ -135,10 +154,9 @@
   }
   .form-actions button{flex:1;padding:11px}
 
-  /* ===== التكرار ===== */
   .repeat-box{
     background:#0d1117;border:1px solid #2d3540;border-radius:10px;
-    padding:10px 12px;margin-bottom:12px;
+    padding:10px 12px;margin-bottom:10px;
   }
   .repeat-box .repeat-head{
     font-size:.82rem;color:#8b949e;margin-bottom:8px;
@@ -158,7 +176,7 @@
   }
   .weekday-chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
   .weekday-chip{
-    width:34px;height:34px;border-radius:8px;font-size:.75rem;
+    width:34px;height:34px;border-radius:8px;font-size:.72rem;
     display:flex;align-items:center;justify-content:center;
     background:#161b22;border:1px solid #2d3540;color:#8b949e;
     cursor:pointer;user-select:none;transition:.15s;
@@ -166,6 +184,24 @@
   .weekday-chip:hover{border-color:#6fe0a0}
   .weekday-chip.active{
     background:#2ecc71;color:#04220f;border-color:#2ecc71;font-weight:700;
+  }
+
+  /* ===== تكرار الصوت (مختلف) ===== */
+  .sound-repeat-box{
+    background:linear-gradient(135deg,#2d2410,#1a1a0a);
+    border:1px solid #d4af37;border-radius:10px;
+    padding:10px 12px;margin-bottom:12px;
+  }
+  .sound-repeat-box .repeat-head{
+    font-size:.82rem;color:#d4af37;margin-bottom:8px;
+    display:flex;align-items:center;gap:6px;font-weight:700;
+  }
+  .sound-repeat-box .repeat-options{display:flex;gap:6px;flex-wrap:wrap}
+  .sound-repeat-box .repeat-chip{
+    background:#0d1117;border:1px solid #d4af37;color:#d4af37;
+  }
+  .sound-repeat-box .repeat-chip.active{
+    background:#d4af37;color:#1a1a0a;border-color:#d4af37;
   }
 
   /* ===== قائمة المنبهات ===== */
@@ -184,6 +220,10 @@
   .alarm .info{flex:1;min-width:0}
   .alarm .lbl{font-size:.88rem;color:#e6edf3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .alarm .meta{font-size:.72rem;color:#8b949e;margin-top:2px}
+  .alarm .remaining{
+    font-size:.76rem;color:#6fe0a0;margin-top:3px;
+    direction:ltr;font-variant-numeric:tabular-nums;font-weight:700;
+  }
   .alarm .acts{display:flex;gap:6px;flex-wrap:wrap}
 
   .empty{color:#6e7681;font-size:.85rem;text-align:center;padding:18px 0}
@@ -191,7 +231,7 @@
   /* ===== المؤقت ===== */
   .timer-display{
     font-size:2.8rem;font-weight:800;text-align:center;direction:ltr;
-    font-variant-numeric:tabular-nums;color:#6fe0a0;margin:6px 0 14px;
+    font-variant-numeric:tabular-nums;color:#6fe0a0;margin:6px 0 8px;
     letter-spacing:2px;
   }
   .timer-actions{
@@ -199,7 +239,6 @@
   }
   .timer-actions button{flex:1;min-width:80px}
 
-  /* ===== الجدول الشهري ===== */
   .today-info{
     display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
     margin-bottom:16px;padding:12px;background:#0d1117;
@@ -257,7 +296,6 @@
   .legend-dot.fasting{background:linear-gradient(145deg,#1f2a18,#16241a);border:1px solid #6fe0a0}
   .legend-dot.today{background:#0d1117;border:2px solid #d4af37}
 
-  /* ===== عناصر المناسبات ===== */
   .events-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px}
   .item{
     display:flex;align-items:center;gap:12px;padding:12px 14px;
@@ -276,7 +314,6 @@
   .item .count.soon{background:#2d2410;color:#d4af37}
   .item .count.today{background:#2ecc71;color:#04220f}
 
-  /* ===== المودال ===== */
   .overlay{
     position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);
     display:flex;align-items:center;justify-content:center;z-index:100;
@@ -306,7 +343,6 @@
   .modal .btn-group{display:flex;gap:10px;margin-top:18px}
   .modal .btn-group button{flex:1}
 
-  /* ===== نافذة الإذن ===== */
   .perm-list{
     list-style:none;text-align:right;background:#0d1117;
     border:1px solid #2d3540;border-radius:12px;
@@ -330,7 +366,6 @@
   .note{font-size:.72rem;color:#6e7681;margin-top:auto;padding-top:12px;line-height:1.5}
   .full{grid-column:1 / -1}
 
-  /* إعدادات التقويم */
   .calendar-settings{
     background:#0d1117;border:1px solid #2d3540;border-radius:12px;
     padding:12px 16px;margin-bottom:16px;
@@ -347,7 +382,6 @@
 </head>
 <body>
 
-<!-- ===== نافذة الإذن ===== -->
 <div class="overlay" id="permOverlay">
   <div class="modal">
     <div class="modal-icon">🔐</div>
@@ -387,9 +421,16 @@
 
   <div class="grid">
 
-    <!-- ===== 1) المنبهات (أولاً) ===== -->
+    <!-- ===== 1) المنبهات ===== -->
     <div class="card full">
       <h2>⏰ المنبهات <span class="badge" id="nextAlarmBadge">لا يوجد</span></h2>
+
+      <!-- شريط العد التنازلي للمنبه الحالي -->
+      <div class="countdown-bar empty" id="alarmCountdown">
+        <div class="lbl">⏱️ سيرن المنبه بعد</div>
+        <div class="time" id="alarmCountdownTime">--:--:--</div>
+        <div class="sub" id="alarmCountdownSub">اختر وقتاً واضغط "بدء"</div>
+      </div>
 
       <div class="time-form">
         <div class="time-group">
@@ -431,9 +472,9 @@
         <input type="text" id="alarmLabel" placeholder="اللقب (مثل: صلاة الفجر)" maxlength="30">
       </div>
 
-      <!-- التكرار -->
+      <!-- تكرار الموعد -->
       <div class="repeat-box">
-        <div class="repeat-head">🔁 التكرار</div>
+        <div class="repeat-head">🔁 تكرار الموعد (متى يرن)</div>
         <div class="repeat-options" id="alarmRepeatOptions">
           <span class="repeat-chip" data-repeat="once">مرة واحدة</span>
           <span class="repeat-chip active" data-repeat="daily">يومياً</span>
@@ -451,6 +492,15 @@
         </div>
       </div>
 
+      <!-- تكرار الصوت (جديد) -->
+      <div class="sound-repeat-box">
+        <div class="repeat-head">🔊 تكرار الصوت (كيف يرن)</div>
+        <div class="repeat-options" id="alarmSoundRepeatOptions">
+          <span class="repeat-chip active" data-snd-repeat="repeat">🔁 متكرر (يعيد كل ما يخلص)</span>
+          <span class="repeat-chip" data-snd-repeat="once">⏹️ مرة واحدة (يسكت بعدها)</span>
+        </div>
+      </div>
+
       <div class="form-actions">
         <button type="button" class="ghost" id="testAlarmBtn">اختبار</button>
         <button type="button" id="addAlarmBtn">بدء</button>
@@ -465,6 +515,13 @@
     <!-- ===== 2) المؤقت ===== -->
     <div class="card full">
       <h2>⏳ مؤقت العد التنازلي</h2>
+
+      <!-- شريط العد التنازلي -->
+      <div class="countdown-bar empty" id="timerCountdown">
+        <div class="lbl">⏱️ سينتهي المؤقت بعد</div>
+        <div class="time" id="timerCountdownTime">00:00:00</div>
+        <div class="sub" id="timerCountdownSub">اضبط الوقت واضغط "تشغيل"</div>
+      </div>
 
       <div class="timer-display" id="timerDisplay">00:00:00</div>
 
@@ -503,12 +560,20 @@
         <button type="button" class="icon-btn" id="timerPreviewBtn" title="معاينة الصوت">▶</button>
       </div>
 
-      <!-- التكرار للمؤقت -->
       <div class="repeat-box">
-        <div class="repeat-head">🔁 التكرار</div>
+        <div class="repeat-head">🔁 تكرار المؤقت (متى يعيد)</div>
         <div class="repeat-options" id="timerRepeatOptions">
           <span class="repeat-chip active" data-repeat="once">مرة واحدة</span>
           <span class="repeat-chip" data-repeat="auto">إعادة تلقائية</span>
+        </div>
+      </div>
+
+      <!-- تكرار الصوت للمؤقت (جديد) -->
+      <div class="sound-repeat-box">
+        <div class="repeat-head">🔊 تكرار الصوت (كيف يرن)</div>
+        <div class="repeat-options" id="timerSoundRepeatOptions">
+          <span class="repeat-chip active" data-snd-repeat="repeat">🔁 متكرر (يعيد كل ما يخلص)</span>
+          <span class="repeat-chip" data-snd-repeat="once">⏹️ مرة واحدة (يسكت بعدها)</span>
         </div>
       </div>
 
@@ -558,7 +623,7 @@
       </div>
 
       <div class="note">
-        💡 إذا كان التاريخ الهجري لا يطابق جهازك، جرّب تغيير التقويم أعلاه. العراق يستخدم التقويم المدني.
+        💡 إذا كان التاريخ الهجري لا يطابق جهازك، جرّب تغيير التقويم أعلاه.
       </div>
     </div>
 
@@ -572,7 +637,6 @@
   </div>
 </div>
 
-<!-- ===== مودال الرنين ===== -->
 <div class="overlay hidden" id="ringOverlay">
   <div class="modal">
     <div class="modal-icon ring">🔔</div>
@@ -585,7 +649,7 @@
 
 <script>
 /* ============================================================
-   0) IndexedDB — حفظ جميع الأصوات المخصصة
+   0) IndexedDB
    ============================================================ */
 const DB_NAME = 'alarmDB', STORE_NAME = 'sounds';
 let db = null;
@@ -631,21 +695,13 @@ async function getAllSounds(){
     req.onerror = () => reject(req.error);
   });
 }
-async function deleteSound(id){
-  const d = await openDB();
-  return new Promise((resolve, reject) => {
-    const tx = d.transaction(STORE_NAME, 'readwrite');
-    tx.objectStore(STORE_NAME).delete(id);
-    tx.oncomplete = resolve;
-    tx.onerror = () => reject(tx.error);
-  });
-}
 
 /* ============================================================
-   1) محرّك الصوت
+   1) محرّك الصوت — يدعم التكرار أو المرة الواحدة
    ============================================================ */
 let audioCtx = null, ringTimer = null, customAudioEl = null;
 let previewAudioEl = null, previewStopTimeout = null;
+let currentRingMode = 'repeat';   // 'repeat' أو 'once'
 
 function getCtx(){
   if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -671,42 +727,47 @@ function ringOnce(){
     beep(t + i*0.34 + 0.14, 1180, 0.13, 0.20);
   }
 }
-function startRingDefault(){
+function startRingDefault(repeatMode){
   stopRing();
+  currentRingMode = repeatMode || 'repeat';
   ringOnce();
-  ringTimer = setInterval(ringOnce, 1700);
+  if(currentRingMode === 'repeat'){
+    ringTimer = setInterval(ringOnce, 1700);
+  }
+  // لو 'once' → ringOnce فقط ثم يتوقف تلقائياً
 }
-async function startRingCustom(soundId){
+
+async function startRingCustom(soundId, repeatMode){
   stopRing();
-  if(customAudioEl){ try{ customAudioEl.pause(); customAudioEl.currentTime = 0; }catch(e){} }
+  currentRingMode = repeatMode || 'repeat';
   const snd = await getSound(soundId);
-  if(!snd || !snd.blob){ startRingDefault(); return; }
+  if(!snd || !snd.blob){ startRingDefault(currentRingMode); return; }
   const url = URL.createObjectURL(snd.blob);
   if(!customAudioEl) customAudioEl = new Audio();
   customAudioEl.src = url;
-  customAudioEl.loop = true;
+  customAudioEl.loop = (currentRingMode === 'repeat');
   customAudioEl.volume = 1;
   try{ await customAudioEl.play(); }catch(e){}
-  ringTimer = setInterval(async () => {
-    if(customAudioEl.paused){ try{ await customAudioEl.play(); }catch(e){} }
-  }, 3000);
+  // لو 'once' → لا حلقة تكرار
+  if(currentRingMode === 'repeat'){
+    ringTimer = setInterval(async () => {
+      if(customAudioEl.paused){ try{ await customAudioEl.play(); }catch(e){} }
+    }, 3000);
+  }
 }
+
 function stopRing(){
   if(ringTimer){ clearInterval(ringTimer); ringTimer = null; }
   if(customAudioEl){ try{ customAudioEl.pause(); customAudioEl.currentTime = 0; }catch(e){} }
 }
 
-/* معاينة صوت */
 async function previewSound(soundValue){
   if(previewStopTimeout){ clearTimeout(previewStopTimeout); previewStopTimeout = null; }
   if(previewAudioEl){ try{ previewAudioEl.pause(); previewAudioEl.currentTime = 0; }catch(e){} }
 
   if(soundValue && soundValue !== 'default'){
     const snd = await getSound(soundValue);
-    if(!snd || !snd.blob){
-      flashAlert('هذا الصوت غير موجود');
-      return;
-    }
+    if(!snd || !snd.blob){ flashAlert('هذا الصوت غير موجود'); return; }
     if(!previewAudioEl) previewAudioEl = new Audio();
     const url = URL.createObjectURL(snd.blob);
     previewAudioEl.src = url;
@@ -736,7 +797,7 @@ function flashAlert(msg){
 }
 
 /* ============================================================
-   2) أدوات التاريخ — مع تقويم قابل للاختيار
+   2) التاريخ
    ============================================================ */
 const HIJRI_MONTHS = ['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى',
                       'جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
@@ -788,7 +849,6 @@ function nextHijriOccurrence(targetMonth, targetDay){
   return null;
 }
 
-/* تحويل 24 ↔ 12 */
 function to12Hour(h24, m){
   const period = h24 >= 12 ? 'م' : 'ص';
   const h12 = h24 % 12 || 12;
@@ -821,7 +881,7 @@ document.getElementById('denyPermBtn').addEventListener('click', denyPermission)
 document.getElementById('reallowBtn').addEventListener('click', grantPermission);
 
 /* ============================================================
-   4) الساعة والتواريخ
+   4) الساعة
    ============================================================ */
 function updateClock(){
   const now = new Date();
@@ -832,7 +892,6 @@ function updateClock(){
     `${String(h12).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
   document.getElementById('clockPeriod').textContent = period;
 }
-
 function renderDates(){
   if(!dateAllowed){
     document.getElementById('gDate').textContent = 'غير متاح';
@@ -847,13 +906,12 @@ function renderDates(){
 }
 
 /* ============================================================
-   5) الأصوات — قائمة موحدة (default + كل المرفوعة)
+   5) الأصوات
    ============================================================ */
 let customSoundsList = [];
 
 async function refreshSoundSelects(){
   customSoundsList = await getAllSounds();
-
   const builds = (sel) => {
     const prev = sel.value;
     sel.innerHTML = '<option value="default">🔔 جرس افتراضي</option>';
@@ -863,28 +921,16 @@ async function refreshSoundSelects(){
       o.textContent = `🎵 ${s.name}`;
       sel.appendChild(o);
     });
-    // حاول استعادة الاختيار
-    if([...sel.options].some(o => o.value === prev)){
-      sel.value = prev;
-    }
+    if([...sel.options].some(o => o.value === prev)) sel.value = prev;
   };
   builds(document.getElementById('alarmSoundSelect'));
   builds(document.getElementById('timerSoundSelect'));
 }
 
 /* ============================================================
-   6) التكرار — مساعدات
+   6) مساعدات التكرار
    ============================================================ */
 const WEEKDAY_NAMES = ['أحد','اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
-
-function shouldRepeatToday(repeat, weekdays){
-  const today = new Date().getDay();
-  if(repeat === 'once') return false;
-  if(repeat === 'daily') return true;
-  if(repeat === 'workdays') return today !== 5 && today !== 6; // الجمعة والسبت عطلة
-  if(repeat === 'custom') return Array.isArray(weekdays) && weekdays.includes(today);
-  return false;
-}
 
 function repeatLabel(a){
   if(a.repeat === 'once') return 'مرة واحدة';
@@ -895,6 +941,44 @@ function repeatLabel(a){
     return days || 'أيام محددة';
   }
   return '';
+}
+
+function soundRepeatLabel(sr){
+  return sr === 'once' ? '⏹️ مرة واحدة' : '🔁 متكرر';
+}
+
+/** يحسب الأقرب لمنبه معيّن (بالمللي ثانية) */
+function nextAlarmTimestamp(a, now){
+  const [h, m] = a.time.split(':').map(Number);
+  // للأيام السبعة القادمة
+  for(let offset = 0; offset <= 7; offset++){
+    const test = new Date(now);
+    test.setDate(test.getDate() + offset);
+    test.setHours(h, m, 0, 0);
+    if(test <= now) continue;
+
+    if(a.repeat === 'once'){
+      if(offset > 0) return null; // مرة واحدة فقط اليوم
+    } else if(a.repeat === 'workdays'){
+      const wd = test.getDay();
+      if(wd === 5 || wd === 6) continue;
+    } else if(a.repeat === 'custom'){
+      const wd = test.getDay();
+      if(!Array.isArray(a.weekdays) || !a.weekdays.includes(wd)) continue;
+    }
+    return test;
+  }
+  return null;
+}
+
+/** يحوّل فرق المللي ثانية إلى "HH:MM:SS" */
+function formatHMS(ms){
+  if(ms < 0) ms = 0;
+  const totalSec = Math.floor(ms / 1000);
+  const h = Math.floor(totalSec / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  return `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
 }
 
 /* ============================================================
@@ -910,6 +994,7 @@ function loadAlarms(){
     if(!a.sound) a.sound = 'default';
     if(!a.repeat) a.repeat = 'daily';
     if(!Array.isArray(a.weekdays)) a.weekdays = [];
+    if(!a.soundRepeat) a.soundRepeat = 'repeat';
   });
 }
 function saveAlarms(){ localStorage.setItem('alarms', JSON.stringify(alarms)); }
@@ -926,6 +1011,7 @@ async function renderAlarms(){
     alarms.sort((a,b) => a.time.localeCompare(b.time));
     const soundsMap = {};
     customSoundsList.forEach(s => soundsMap[s.id] = s.name);
+    const now = new Date();
 
     box.innerHTML = alarms.map(a => {
       const h24 = parseInt(a.time.split(':')[0], 10);
@@ -934,12 +1020,26 @@ async function renderAlarms(){
       const sndLabel = a.sound === 'default'
         ? '🔔 افتراضي'
         : (soundsMap[a.sound] ? `🎵 ${escapeHtml(soundsMap[a.sound])}` : '🎵 غير متوفر');
+
+      // حساب الوقت المتبقي
+      let remainHtml = '';
+      if(a.enabled){
+        const next = nextAlarmTimestamp(a, now);
+        if(next){
+          const ms = next - now;
+          remainHtml = `<div class="remaining">⏱️ بعد ${formatHMS(ms)}</div>`;
+        } else {
+          remainHtml = `<div class="remaining" style="color:#8b949e">⏱️ غير مجدول</div>`;
+        }
+      }
+
       return `
       <div class="alarm ${a.enabled ? '' : 'off'}">
         <div class="t">${hour12}:${String(m).padStart(2,'0')} <span class="p">${period}</span></div>
         <div class="info">
           <div class="lbl">${a.label ? escapeHtml(a.label) : 'منبه'}</div>
-          <div class="meta">${sndLabel} • 🔁 ${repeatLabel(a)}</div>
+          <div class="meta">${sndLabel} • 🔁 ${repeatLabel(a)} • ${soundRepeatLabel(a.soundRepeat)}</div>
+          ${remainHtml}
         </div>
         <div class="acts">
           <button class="ghost small" data-toggle="${a.id}">${a.enabled ? 'إيقاف' : 'تشغيل'}</button>
@@ -949,6 +1049,7 @@ async function renderAlarms(){
     }).join('');
   }
   updateNextAlarmBadge();
+  updateAlarmCountdown();
 }
 
 function addAlarmFromForm(){
@@ -963,6 +1064,9 @@ function addAlarmFromForm(){
   const activeRepeatChip = document.querySelector('#alarmRepeatOptions .repeat-chip.active');
   const repeat = activeRepeatChip ? activeRepeatChip.dataset.repeat : 'daily';
 
+  const activeSoundRepeatChip = document.querySelector('#alarmSoundRepeatOptions .repeat-chip.active');
+  const soundRepeat = activeSoundRepeatChip ? activeSoundRepeatChip.dataset.sndRepeat : 'repeat';
+
   const weekdays = [];
   if(repeat === 'custom'){
     document.querySelectorAll('#alarmWeekdays .weekday-chip.active').forEach(el => {
@@ -976,46 +1080,56 @@ function addAlarmFromForm(){
 
   alarms.push({
     id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
-    time: time24, label, sound: soundSel, repeat, weekdays, enabled: true
+    time: time24, label, sound: soundSel,
+    repeat, weekdays,
+    soundRepeat,
+    enabled: true
   });
   saveAlarms();
   renderAlarms();
   document.getElementById('alarmLabel').value = '';
 }
 
+/* شريط العد التنازلي للمنبه القادم */
+function updateAlarmCountdown(){
+  const bar = document.getElementById('alarmCountdown');
+  const timeEl = document.getElementById('alarmCountdownTime');
+  const subEl = document.getElementById('alarmCountdownSub');
+  const now = new Date();
+
+  let best = null;
+  alarms.filter(a => a.enabled).forEach(a => {
+    const next = nextAlarmTimestamp(a, now);
+    if(!next) return;
+    if(!best || next < best.t) best = {t: next, alarm: a};
+  });
+
+  if(!best){
+    bar.classList.add('empty');
+    timeEl.textContent = '--:--:--';
+    subEl.textContent = 'اختر وقتاً واضغط "بدء"';
+    return;
+  }
+
+  bar.classList.remove('empty');
+  const ms = best.t - now;
+  timeEl.textContent = formatHMS(ms);
+
+  const [h, m] = best.alarm.time.split(':').map(Number);
+  const {display} = to12Hour(h, m);
+  const label = best.alarm.label || 'منبه';
+  subEl.textContent = `${label} • ${display}`;
+}
+
 function updateNextAlarmBadge(){
   const badge = document.getElementById('nextAlarmBadge');
   const now = new Date();
   let best = null;
-
   alarms.filter(a => a.enabled).forEach(a => {
-    const [h, m] = a.time.split(':').map(Number);
-    // ابحث عن أقرب يوم مسموح خلال 7 أيام
-    for(let offset = 0; offset <= 7; offset++){
-      const test = new Date(now);
-      test.setDate(test.getDate() + offset);
-      test.setHours(h, m, 0, 0);
-      if(test <= now) continue;
-
-      // هل مسموح هذا اليوم؟
-      if(a.repeat === 'once'){
-        // لو مرة واحدة: تعامل معه كأقرب مرة
-        if(offset > 0) continue;
-      } else if(a.repeat === 'daily'){
-        // كل يوم
-      } else if(a.repeat === 'workdays'){
-        const wd = test.getDay();
-        if(wd === 5 || wd === 6) continue;
-      } else if(a.repeat === 'custom'){
-        const wd = test.getDay();
-        if(!Array.isArray(a.weekdays) || !a.weekdays.includes(wd)) continue;
-      }
-
-      if(!best || test < best.t) best = {t: test, alarm: a};
-      break;
-    }
+    const next = nextAlarmTimestamp(a, now);
+    if(!next) return;
+    if(!best || next < best.t) best = {t: next, alarm: a};
   });
-
   if(!best){ badge.textContent = 'لا يوجد'; return; }
   const diff = Math.floor((best.t - now) / 1000);
   const days = Math.floor(diff / 86400);
@@ -1035,34 +1149,38 @@ function checkAlarms(now){
 
   alarms.forEach(a => {
     if(!a.enabled || a.time !== timeStr) return;
-
-    // فلترة حسب التكرار
     if(a.repeat === 'workdays' && (wd === 5 || wd === 6)) return;
     if(a.repeat === 'custom' && !(a.weekdays || []).includes(wd)) return;
 
     const key = `${a.id}|${dayKey}|${timeStr}`;
     if(rungKeys.has(key)) return;
     rungKeys.add(key);
-    triggerAlarm(a.label || 'منبه', a.time, a.sound, a.id, a.repeat);
+    triggerAlarm(a.label || 'منبه', a.time, a.sound, a.id, a.repeat, a.soundRepeat);
   });
 }
 
 /* ============================================================
-   8) مودال الرنين
+   8) مودال الرنين — يدعم تكرار الصوت
    ============================================================ */
-function triggerAlarm(title, time24, soundValue, alarmId, repeat){
+function triggerAlarm(title, time24, soundValue, alarmId, repeat, soundRepeat){
   const [h, m] = time24.split(':').map(Number);
   const {display} = to12Hour(h, m);
   document.getElementById('ringTitle').textContent = title;
-  document.getElementById('ringSub').textContent = 'حان الوقت';
+  document.getElementById('ringSub').textContent =
+    soundRepeat === 'once'
+      ? '🔔 يرن مرة واحدة ثم يسكت'
+      : '🔔 يرن بشكل متكرر حتى تضغط "موافق"';
   document.getElementById('ringTime').textContent = display;
   const overlay = document.getElementById('ringOverlay');
   overlay.classList.remove('hidden');
   overlay.dataset.alarmId = alarmId || '';
   overlay.dataset.repeat = repeat || 'once';
+  overlay.dataset.soundRepeat = soundRepeat || 'repeat';
 
-  if(soundValue === 'default') startRingDefault();
-  else startRingCustom(soundValue);
+  // شغّل الصوت — التكرار أو مرة واحدة
+  const mode = soundRepeat === 'once' ? 'once' : 'repeat';
+  if(soundValue === 'default') startRingDefault(mode);
+  else startRingCustom(soundValue, mode);
 }
 
 document.getElementById('ringStopBtn').addEventListener('click', () => {
@@ -1079,7 +1197,7 @@ document.getElementById('ringStopBtn').addEventListener('click', () => {
 });
 
 /* ============================================================
-   9) رفع صوت مخصص
+   9) رفع الصوت
    ============================================================ */
 document.getElementById('soundFile').addEventListener('change', async (e) => {
   const file = e.target.files[0];
@@ -1089,7 +1207,6 @@ document.getElementById('soundFile').addEventListener('change', async (e) => {
     await saveSound(id, file, file.name);
     flashAlert(`✅ تم حفظ الصوت: ${file.name}`);
     await refreshSoundSelects();
-    // بدّل الاختيارين للصوت الجديد
     document.getElementById('alarmSoundSelect').value = id;
     document.getElementById('timerSoundSelect').value = id;
     await renderAlarms();
@@ -1112,17 +1229,31 @@ document.getElementById('timerPreviewBtn').addEventListener('click', () => {
 });
 
 /* ============================================================
-   10) المؤقت + تكرار
+   10) المؤقت
    ============================================================ */
 let timerInterval = null, timerRemaining = 0, timerRunning = false;
-let timerBaseSeconds = 0; // الوقت الأصلي للإعادة التلقائية
+let timerBaseSeconds = 0;
 
 function renderTimer(){
   const h = Math.floor(timerRemaining / 3600);
   const m = Math.floor((timerRemaining % 3600) / 60);
   const s = timerRemaining % 60;
-  document.getElementById('timerDisplay').textContent =
-    `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  const display = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  document.getElementById('timerDisplay').textContent = display;
+
+  // تحديث شريط العد التنازلي
+  const bar = document.getElementById('timerCountdown');
+  const timeEl = document.getElementById('timerCountdownTime');
+  const subEl = document.getElementById('timerCountdownSub');
+  if(timerRunning || timerRemaining > 0){
+    bar.classList.remove('empty');
+    timeEl.textContent = display;
+    subEl.textContent = timerRunning ? '⏳ العد جارٍ...' : '⏸️ متوقف مؤقتاً';
+  } else {
+    bar.classList.add('empty');
+    timeEl.textContent = '00:00:00';
+    subEl.textContent = 'اضبط الوقت واضغط "تشغيل"';
+  }
 }
 
 function startTimer(){
@@ -1136,6 +1267,8 @@ function startTimer(){
   }
   if(timerRemaining <= 0) return;
   timerRunning = true;
+  renderTimer();
+
   timerInterval = setInterval(() => {
     timerRemaining--;
     renderTimer();
@@ -1144,9 +1277,11 @@ function startTimer(){
       const sndValue = document.getElementById('timerSoundSelect').value;
       const activeRepeat = document.querySelector('#timerRepeatOptions .repeat-chip.active');
       const repeat = activeRepeat ? activeRepeat.dataset.repeat : 'once';
-      triggerAlarm('انتهى المؤقت', '00:00', sndValue, null, 'once');
+      const activeSoundRepeat = document.querySelector('#timerSoundRepeatOptions .repeat-chip.active');
+      const soundRepeat = activeSoundRepeat ? activeSoundRepeat.dataset.sndRepeat : 'repeat';
 
-      // إذا كان "إعادة تلقائية" → أعد التشغيل من البداية
+      triggerAlarm('انتهى المؤقت', '00:00', sndValue, null, repeat === 'auto' ? 'daily' : 'once', soundRepeat);
+
       if(repeat === 'auto' && timerBaseSeconds > 0){
         setTimeout(() => {
           timerRemaining = timerBaseSeconds;
@@ -1160,11 +1295,12 @@ function startTimer(){
 function pauseTimer(){
   if(timerInterval){ clearInterval(timerInterval); timerInterval = null; }
   timerRunning = false;
+  renderTimer();
 }
 function resetTimer(){ pauseTimer(); timerRemaining = 0; timerBaseSeconds = 0; renderTimer(); }
 
 /* ============================================================
-   11) الجدول الشهري الهجري
+   11) الجدول الشهري
    ============================================================ */
 function fastingReason(day, month, weekday){
   const reasons = [];
@@ -1341,28 +1477,40 @@ document.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-step]');
   if(btn){ handleStep(btn); return; }
 
-  // repeat chips للمنبه
+  // تكرار الموعد للمنبه
   const rchip = e.target.closest('#alarmRepeatOptions .repeat-chip');
   if(rchip){
     document.querySelectorAll('#alarmRepeatOptions .repeat-chip').forEach(c => c.classList.remove('active'));
     rchip.classList.add('active');
-    const isCustom = rchip.dataset.repeat === 'custom';
-    document.getElementById('alarmWeekdays').style.display = isCustom ? 'flex' : 'none';
+    document.getElementById('alarmWeekdays').style.display = rchip.dataset.repeat === 'custom' ? 'flex' : 'none';
     return;
   }
 
-  // أيام الأسبوع
+  // أيام محددة
   const wdchip = e.target.closest('#alarmWeekdays .weekday-chip');
-  if(wdchip){
-    wdchip.classList.toggle('active');
+  if(wdchip){ wdchip.classList.toggle('active'); return; }
+
+  // تكرار الصوت للمنبه
+  const srchipA = e.target.closest('#alarmSoundRepeatOptions .repeat-chip');
+  if(srchipA){
+    document.querySelectorAll('#alarmSoundRepeatOptions .repeat-chip').forEach(c => c.classList.remove('active'));
+    srchipA.classList.add('active');
     return;
   }
 
-  // repeat chips للمؤقت
+  // تكرار الموعد للمؤقت
   const tchip = e.target.closest('#timerRepeatOptions .repeat-chip');
   if(tchip){
     document.querySelectorAll('#timerRepeatOptions .repeat-chip').forEach(c => c.classList.remove('active'));
     tchip.classList.add('active');
+    return;
+  }
+
+  // تكرار الصوت للمؤقت
+  const srchipT = e.target.closest('#timerSoundRepeatOptions .repeat-chip');
+  if(srchipT){
+    document.querySelectorAll('#timerSoundRepeatOptions .repeat-chip').forEach(c => c.classList.remove('active'));
+    srchipT.classList.add('active');
     return;
   }
 });
@@ -1393,6 +1541,7 @@ async function init(){
     updateClock();
     checkAlarms(now);
     updateNextAlarmBadge();
+    updateAlarmCountdown();
   }, 1000);
 
   setInterval(refreshDayData, 60000);
@@ -1425,7 +1574,6 @@ document.getElementById('startTimerBtn').addEventListener('click', startTimer);
 document.getElementById('pauseTimerBtn').addEventListener('click', pauseTimer);
 document.getElementById('resetTimerBtn').addEventListener('click', resetTimer);
 
-/* تغيير التقويم الهجري */
 document.getElementById('calendarType').addEventListener('change', (e) => {
   currentCalendar = e.target.value;
   initDateFormatters();
