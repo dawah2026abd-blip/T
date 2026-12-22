@@ -16,10 +16,14 @@
   /* ===== الهيدر ===== */
   header{text-align:center;margin-bottom:26px}
   .clock{
-    font-size:clamp(3rem,11vw,5.5rem);font-weight:800;letter-spacing:2px;
-    font-variant-numeric:tabular-nums;direction:ltr;line-height:1;
+    font-size:clamp(3rem,11vw,5.5rem);font-weight:800;letter-spacing:1px;
+    font-variant-numeric:tabular-nums;line-height:1;
     background:linear-gradient(180deg,#ffffff,#6fe0a0);
     -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .clock .period{
+    font-size:.35em;color:#d4af37;margin-inline-start:8px;
+    -webkit-text-fill-color:#d4af37;font-weight:700;
   }
   .dates{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
   .pill{
@@ -49,16 +53,73 @@
     font-weight:400;
   }
 
-  /* ===== إدخال المنبه ===== */
-  .row{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-  input[type=time],input[type=text],input[type=number],select{
+  /* ===== نموذج الوقت بنمط v-clock ===== */
+  .time-form{
+    display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;justify-content:center;
+  }
+  .time-group{display:flex;flex-direction:column;gap:6px}
+  .time-group label{font-size:.78rem;color:#8b949e;text-align:center}
+  .time-input-group{
+    display:flex;align-items:center;gap:0;
+    background:#0d1117;border:1px solid #2d3540;border-radius:10px;
+    overflow:hidden;
+  }
+  .time-input-group button{
+    background:transparent;color:#6fe0a0;border:none;
+    width:32px;height:38px;font-size:1.2rem;font-weight:700;
+    cursor:pointer;transition:.15s;border-radius:0;padding:0;
+  }
+  .time-input-group button:hover{background:#1c2530}
+  .time-input-group select{
+    background:transparent;border:none;color:#e6edf3;
+    padding:8px 6px;font-family:inherit;font-size:1rem;font-weight:700;
+    text-align:center;outline:none;appearance:none;
+    -webkit-appearance:none;min-width:52px;cursor:pointer;
+    direction:ltr;
+  }
+  .time-input-group select:focus{background:#1c2530}
+  .time-input-group select option{background:#161b22;color:#e6edf3}
+
+  /* period (AM/PM) */
+  .period-select{
+    background:#0d1117;border:1px solid #2d3540;color:#d4af37;
+    padding:8px 12px;border-radius:10px;font-family:inherit;
+    font-size:.95rem;font-weight:700;outline:none;cursor:pointer;
+    min-width:70px;text-align:center;
+  }
+  .period-select:focus{border-color:#d4af37}
+
+  /* ===== صف الصوت ===== */
+  .sound-row{
+    display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+    background:#0d1117;border:1px solid #2d3540;border-radius:10px;
+    padding:8px 10px;margin-bottom:12px;
+  }
+  .sound-row label{font-size:.8rem;color:#8b949e;flex-shrink:0}
+  .sound-row select{
+    flex:1;background:transparent;border:none;color:#e6edf3;
+    font-family:inherit;font-size:.9rem;outline:none;cursor:pointer;
+    min-width:0;
+  }
+  .sound-row select option{background:#161b22}
+  .sound-row .icon-btn{
+    background:#161b22;border:1px solid #2d3540;color:#6fe0a0;
+    width:34px;height:34px;border-radius:8px;cursor:pointer;
+    font-size:.9rem;display:flex;align-items:center;justify-content:center;
+    transition:.15s;padding:0;
+  }
+  .sound-row .icon-btn:hover{background:#2ecc71;color:#04220f}
+
+  /* ===== حقول عامة ===== */
+  input[type=text]{
     background:#0d1117;border:1px solid #2d3540;color:#e6edf3;
     padding:10px 12px;border-radius:10px;font-family:inherit;font-size:.95rem;
-    outline:none;min-width:0;
+    outline:none;flex:1;min-width:0;width:100%;
   }
-  input:focus,select:focus{border-color:#2ecc71}
-  input[type=time]{width:130px;direction:ltr;text-align:center}
-  input[type=text]{flex:1}
+  input[type=text]:focus{border-color:#2ecc71}
+  .label-input{margin-bottom:12px}
+
+  /* أزرار عامة */
   button{
     background:#2ecc71;color:#04220f;border:none;padding:10px 18px;
     border-radius:10px;font-family:inherit;font-weight:700;font-size:.95rem;
@@ -71,6 +132,17 @@
   button.danger:hover{background:#ff5b49}
   button.small{padding:6px 10px;font-size:.78rem;border-radius:8px}
 
+  .form-actions{
+    display:flex;gap:8px;justify-content:center;margin-top:4px;
+  }
+  .form-actions button{flex:1;padding:11px}
+
+  .checkbox-label{
+    display:flex;align-items:center;gap:8px;font-size:.85rem;color:#c9d1d9;
+    cursor:pointer;padding:6px 0;
+  }
+  .checkbox-label input{width:16px;height:16px;accent-color:#2ecc71;cursor:pointer}
+
   /* ===== قائمة المنبهات ===== */
   .alarm{
     display:flex;align-items:center;gap:10px;background:#0d1117;
@@ -78,10 +150,15 @@
     transition:.2s;
   }
   .alarm.off{opacity:.45}
-  .alarm .t{font-size:1.5rem;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums;color:#6fe0a0}
+  .alarm .t{
+    font-size:1.4rem;font-weight:800;direction:ltr;
+    font-variant-numeric:tabular-nums;color:#6fe0a0;
+    display:flex;align-items:baseline;gap:4px;
+  }
+  .alarm .t .p{font-size:.6em;color:#d4af37;direction:rtl;font-weight:700}
   .alarm .info{flex:1;min-width:0}
   .alarm .lbl{font-size:.88rem;color:#e6edf3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .alarm .sound{font-size:.72rem;color:#8b949e;margin-top:2px}
+  .alarm .meta{font-size:.72rem;color:#8b949e;margin-top:2px}
   .alarm .acts{display:flex;gap:6px;flex-wrap:wrap}
 
   .empty{color:#6e7681;font-size:.85rem;text-align:center;padding:18px 0}
@@ -92,12 +169,14 @@
     font-variant-numeric:tabular-nums;color:#6fe0a0;margin:6px 0 14px;
     letter-spacing:2px;
   }
-  .timer-inputs{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
-  .timer-inputs input{width:80px;text-align:center}
-  .timer-inputs span{color:#8b949e;font-size:.85rem}
-  .timer-actions{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
-  .timer-controls{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
-  .timer-controls select{flex:1;min-width:150px}
+  .timer-actions{
+    display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap;
+  }
+  .timer-actions button{flex:1;min-width:80px}
+  .timer-controls{
+    display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap;
+  }
+  .timer-controls label{font-size:.78rem;color:#8b949e}
 
   /* ===== الجدول الشهري ===== */
   .today-info{
@@ -178,43 +257,95 @@
 
   /* ===== المودال ===== */
   .overlay{
-    position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(5px);
+    position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);
     display:flex;align-items:center;justify-content:center;z-index:100;
+    padding:20px;
   }
   .overlay.hidden{display:none}
   .modal{
     background:#161b22;border:1px solid #d4af37;border-radius:22px;
-    padding:34px 28px;text-align:center;max-width:340px;width:90%;
+    padding:34px 28px;text-align:center;max-width:360px;width:100%;
     box-shadow:0 0 60px rgba(212,175,55,.25);
+    animation:popIn .35s ease-out;
   }
-  .modal-icon{font-size:3.4rem;animation:shake .5s infinite}
+  @keyframes popIn{
+    0%{transform:scale(.85);opacity:0}
+    100%{transform:scale(1);opacity:1}
+  }
+  .modal-icon{font-size:3.4rem;display:inline-block}
+  .modal-icon.ring{animation:shake .5s infinite}
   @keyframes shake{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}}
   .modal h3{font-size:1.3rem;margin:12px 0 6px;color:#d4af37}
-  .modal p{color:#8b949e;font-size:.9rem;margin-bottom:22px;direction:ltr}
+  .modal p{color:#8b949e;font-size:.9rem;margin-bottom:8px;direction:ltr}
+  .modal .modal-time{
+    font-size:1.6rem;color:#6fe0a0;font-weight:800;direction:ltr;
+    margin:8px 0 18px;letter-spacing:1px;
+  }
   .modal button{width:100%;padding:13px;font-size:1rem}
+  .modal .btn-group{display:flex;gap:10px;margin-top:18px}
+  .modal .btn-group button{flex:1}
+
+  /* ===== نافذة الإذن ===== */
+  .perm-list{
+    list-style:none;text-align:right;background:#0d1117;
+    border:1px solid #2d3540;border-radius:12px;
+    padding:14px 16px;margin:14px 0;
+  }
+  .perm-list li{
+    display:flex;align-items:center;gap:10px;
+    padding:6px 0;font-size:.9rem;color:#c9d1d9;
+    border-bottom:1px dashed #2d3540;
+  }
+  .perm-list li:last-child{border-bottom:none}
+  .perm-list .perm-ic{font-size:1.1rem}
+  .perm-note{font-size:.78rem;color:#8b949e;text-align:center;margin-top:10px}
+
+  /* تحذير عند رفض الإذن */
+  .denied-warning{
+    background:#3d1a1a;border:1px solid #e74c3c;color:#ffb3b3;
+    padding:10px 14px;border-radius:10px;font-size:.85rem;
+    text-align:center;margin-bottom:16px;
+  }
 
   .note{font-size:.72rem;color:#6e7681;margin-top:auto;padding-top:12px;line-height:1.5}
-
-  /* ===== قسم مخصص عريض ===== */
   .full{grid-column:1 / -1}
-
-  /* ===== إعداد الصوت ===== */
-  .sound-upload{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .sound-upload label{
-    background:#0d1117;border:1px dashed #2d3540;padding:8px 14px;
-    border-radius:10px;font-size:.82rem;color:#8b949e;cursor:pointer;transition:.15s;
-  }
-  .sound-upload label:hover{border-color:#2ecc71;color:#6fe0a0}
-  .sound-upload input[type=file]{display:none}
-  .sound-name{font-size:.78rem;color:#6fe0a0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
+
+<!-- ===== نافذة الإذن (تظهر عند بدء التطبيق) ===== -->
+<div class="overlay" id="permOverlay">
+  <div class="modal">
+    <div class="modal-icon">🔐</div>
+    <h3>طلب إذن</h3>
+    <p>هل تسمح للموقع بعرض التاريخ والوقت من جهازك؟</p>
+    <ul class="perm-list">
+      <li><span class="perm-ic">📅</span> السنة الهجرية والميلادية</li>
+      <li><span class="perm-ic">🗓️</span> الشهر الحالي (مثل رجب)</li>
+      <li><span class="perm-ic">📆</span> اليوم (مثل 13)</li>
+      <li><span class="perm-ic">⏰</span> الساعة الحالية</li>
+    </ul>
+    <p class="perm-note">المتصفح يتيح التاريخ تلقائياً، لكننا نطلب إذنك للشفافية. لو رفضت، سيظهر التاريخ كـ "غير متاح" لكن المنبهات والمؤقت ستعمل.</p>
+    <div class="btn-group">
+      <button id="allowPermBtn">السماح</button>
+      <button id="denyPermBtn" class="ghost">رفض</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== تحذير رفض الإذن (يظهر بعد الرفض) ===== -->
+<div class="denied-warning hidden" id="deniedWarning" style="display:none">
+  ⚠️ لم تسمح بعرض التاريخ — الساعة والتاريخ غير ظاهرة.
+  <button class="small" id="reallowBtn" style="margin-inline-start:10px">السماح الآن</button>
+</div>
+
 <div class="wrap">
 
   <!-- ===== الهيدر ===== -->
   <header>
-    <div class="clock" id="clock">00:00:00</div>
+    <div class="clock">
+      <span id="clockHMS">00:00:00</span><span class="period" id="clockPeriod">ص</span>
+    </div>
     <div class="dates">
       <div class="pill">🗓️ ميلادي: <b id="gDate">—</b></div>
       <div class="pill">🌙 هجري: <b id="hDate">—</b></div>
@@ -224,48 +355,115 @@
 
   <div class="grid">
 
-    <!-- ===== المنبهات ===== -->
+    <!-- ===== المنبهات (نمط v-clock) ===== -->
     <div class="card">
       <h2>⏰ المنبهات <span class="badge" id="nextAlarmBadge">لا يوجد</span></h2>
 
-      <div class="sound-upload" style="margin-bottom:10px">
-        <label for="soundFile">🎵 اختر صوتاً من جهازك</label>
-        <input type="file" id="soundFile" accept="audio/*">
-        <span class="sound-name" id="soundName">الصوت الافتراضي (جرس)</span>
+      <!-- نموذج الضبط -->
+      <div class="time-form">
+        <div class="time-group">
+          <label>ساعات</label>
+          <div class="time-input-group">
+            <button type="button" data-step="alarmHour" data-dir="-1">−</button>
+            <select id="alarmHour"></select>
+            <button type="button" data-step="alarmHour" data-dir="1">+</button>
+          </div>
+        </div>
+        <div class="time-group">
+          <label>دقائق</label>
+          <div class="time-input-group">
+            <button type="button" data-step="alarmMin" data-dir="-1">−</button>
+            <select id="alarmMin"></select>
+            <button type="button" data-step="alarmMin" data-dir="1">+</button>
+          </div>
+        </div>
+        <div class="time-group">
+          <label>فترة</label>
+          <select id="alarmPeriod" class="period-select">
+            <option value="AM">ص</option>
+            <option value="PM">م</option>
+          </select>
+        </div>
       </div>
+
+      <!-- صف الصوت -->
+      <div class="sound-row">
+        <label>🎵 الصوت</label>
+        <select id="alarmSoundSelect">
+          <option value="default">🔔 جرس افتراضي</option>
+          <option value="custom">🎵 صوت مخصص</option>
+        </select>
+        <button type="button" class="icon-btn" id="alarmPreviewBtn" title="معاينة الصوت">▶</button>
+        <button type="button" class="icon-btn" id="alarmUploadBtn" title="رفع صوت من الجهاز">📁</button>
+        <input type="file" id="soundFile" accept="audio/*" hidden>
+      </div>
+
+      <div class="label-input">
+        <input type="text" id="alarmLabel" placeholder="اللقب (مثل: صلاة الفجر)" maxlength="30">
+      </div>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="alarmRepeat" checked> تكرار يومياً
+      </label>
+
+      <div class="form-actions">
+        <button type="button" class="ghost" id="testAlarmBtn">اختبار</button>
+        <button type="button" id="addAlarmBtn">بدء</button>
+      </div>
+
       <audio id="soundPreview" style="display:none"></audio>
 
-      <div class="row">
-        <input type="time" id="alarmTime" value="07:00">
-        <input type="text" id="alarmLabel" placeholder="اسم المنبه (اختياري)" maxlength="30">
-        <button id="addAlarmBtn">إضافة</button>
-      </div>
-      <div id="alarmList"></div>
-      <div class="note">🔊 الصوت المختار يُحفظ على جهازك فقط (IndexedDB) ولا يُرسل لأي خادم.</div>
+      <div id="alarmList" style="margin-top:16px"></div>
+      <div class="note">🔊 الصوت يُحفظ على جهازك فقط (IndexedDB) ولا يُرسل لأي خادم.</div>
     </div>
 
-    <!-- ===== المؤقت ===== -->
+    <!-- ===== المؤقت (نمط v-clock) ===== -->
     <div class="card">
       <h2>⏳ مؤقت العد التنازلي</h2>
-      <div class="timer-display" id="timerDisplay">00:00</div>
-      <div class="timer-inputs">
-        <input type="number" id="timerMin" value="5" min="0" max="999">
-        <span>دقيقة</span>
-        <input type="number" id="timerSec" value="0" min="0" max="59">
-        <span>ثانية</span>
+
+      <div class="timer-display" id="timerDisplay">00:00:00</div>
+
+      <div class="time-form">
+        <div class="time-group">
+          <label>ساعات</label>
+          <div class="time-input-group">
+            <button type="button" data-step="timerH" data-dir="-1">−</button>
+            <select id="timerH"></select>
+            <button type="button" data-step="timerH" data-dir="1">+</button>
+          </div>
+        </div>
+        <div class="time-group">
+          <label>دقائق</label>
+          <div class="time-input-group">
+            <button type="button" data-step="timerM" data-dir="-1">−</button>
+            <select id="timerM"></select>
+            <button type="button" data-step="timerM" data-dir="1">+</button>
+          </div>
+        </div>
+        <div class="time-group">
+          <label>ثواني</label>
+          <div class="time-input-group">
+            <button type="button" data-step="timerS" data-dir="-1">−</button>
+            <select id="timerS"></select>
+            <button type="button" data-step="timerS" data-dir="1">+</button>
+          </div>
+        </div>
       </div>
-      <div class="timer-actions">
-        <button id="startTimerBtn">تشغيل</button>
-        <button class="ghost" id="pauseTimerBtn">إيقاف مؤقت</button>
-        <button class="ghost" id="resetTimerBtn">تصفير</button>
-      </div>
+
       <div class="timer-controls">
-        <select id="timerSound">
-          <option value="default">🔔 صوت افتراضي</option>
-          <option value="custom">🎵 الصوت المخصص</option>
+        <label>🔔 الصوت:</label>
+        <select id="timerSoundSelect" style="flex:1;background:#0d1117;border:1px solid #2d3540;color:#e6edf3;padding:8px 10px;border-radius:8px;font-family:inherit">
+          <option value="default">🔔 جرس افتراضي</option>
+          <option value="custom">🎵 صوت مخصص</option>
         </select>
-        <span style="font-size:.78rem;color:#8b949e">صوت انتهاء المؤقت</span>
       </div>
+
+      <div class="timer-actions">
+        <button type="button" id="startTimerBtn">تشغيل</button>
+        <button type="button" class="ghost" id="pauseTimerBtn">إيقاف</button>
+        <button type="button" class="ghost" id="resetTimerBtn">تصفير</button>
+      </div>
+
       <div class="note">⏱️ المؤقت يعمل طالما الصفحة مفتوحة.</div>
     </div>
 
@@ -311,13 +509,14 @@
   </div>
 </div>
 
-<!-- ===== مودال الرنين ===== -->
-<div class="overlay hidden" id="overlay">
+<!-- ===== مودال الرنين (نمط v-clock) ===== -->
+<div class="overlay hidden" id="ringOverlay">
   <div class="modal">
-    <div class="modal-icon">🔔</div>
-    <h3 id="modalTitle">المنبّه!</h3>
-    <p id="modalSub"></p>
-    <button id="stopBtn">إيقاف الرنين</button>
+    <div class="modal-icon ring">🔔</div>
+    <h3 id="ringTitle">المنبه</h3>
+    <p id="ringSub"></p>
+    <div class="modal-time" id="ringTime">00:00</div>
+    <button id="ringStopBtn">موافق</button>
   </div>
 </div>
 
@@ -325,8 +524,7 @@
 /* ============================================================
    0) IndexedDB لحفظ الصوت المخصص محلياً
    ============================================================ */
-const DB_NAME = 'alarmDB';
-const STORE_NAME = 'sounds';
+const DB_NAME = 'alarmDB', STORE_NAME = 'sounds';
 let db = null;
 
 function openDB(){
@@ -366,6 +564,7 @@ async function getSound(id){
    1) محرّك الصوت
    ============================================================ */
 let audioCtx = null, ringTimer = null, customAudioEl = null;
+let previewAudioEl = null, previewStopTimeout = null;
 
 function getCtx(){
   if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -416,8 +615,52 @@ function stopRing(){
   if(customAudioEl){ try{ customAudioEl.pause(); customAudioEl.currentTime = 0; }catch(e){} }
 }
 
+/* معاينة صوت (2 ثانية ثم توقف) */
+async function previewSound(type){
+  // أولاً أوقف أي معاينة سابقة
+  if(previewStopTimeout){ clearTimeout(previewStopTimeout); previewStopTimeout = null; }
+  if(previewAudioEl){ try{ previewAudioEl.pause(); previewAudioEl.currentTime = 0; }catch(e){} }
+
+  if(type === 'custom'){
+    const snd = await getSound('custom');
+    if(!snd || !snd.blob){
+      // لو مفيش صوت مخصص محفوظ، نبه المستخدم
+      flashAlert('لم يتم رفع صوت مخصص بعد — استخدم زر 📁 للرفع');
+      return;
+    }
+    if(!previewAudioEl) previewAudioEl = new Audio();
+    const url = URL.createObjectURL(snd.blob);
+    previewAudioEl.src = url;
+    previewAudioEl.loop = false;
+    previewAudioEl.volume = 0.7;
+    try{ await previewAudioEl.play(); }catch(e){}
+    previewStopTimeout = setTimeout(() => {
+      try{ previewAudioEl.pause(); previewAudioEl.currentTime = 0; }catch(e){}
+    }, 3000);
+  } else {
+    // default: شغّل الجرس مرتين فقط
+    ringOnce();
+    setTimeout(ringOnce, 1200);
+  }
+}
+
+/* رسالة تنبيه سريعة */
+function flashAlert(msg){
+  const div = document.createElement('div');
+  div.textContent = msg;
+  div.style.cssText = `
+    position:fixed;top:20px;left:50%;transform:translateX(-50%);
+    background:#3d1a1a;color:#ffb3b3;border:1px solid #e74c3c;
+    padding:12px 22px;border-radius:12px;z-index:200;font-size:.9rem;
+    box-shadow:0 4px 20px rgba(0,0,0,.4);
+    animation:popIn .3s ease-out;
+  `;
+  document.body.appendChild(div);
+  setTimeout(() => div.remove(), 3000);
+}
+
 /* ============================================================
-   2) أدوات التاريخ
+   2) أدوات التاريخ + تحويل 12/24 ساعة
    ============================================================ */
 const HIJRI_MONTHS = ['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى',
                       'جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
@@ -439,7 +682,6 @@ function hijriParts(date){
   }
   return out;
 }
-
 const fmtHijri = d => hijriArFmt.format(d);
 const fmtGreg  = d => gregArFmt.format(d);
 const fmtWeek  = d => weekArFmt.format(d);
@@ -458,26 +700,69 @@ function countdownLabel(days){
 function nextHijriOccurrence(targetMonth, targetDay){
   const today = new Date(); today.setHours(0,0,0,0);
   for(let i = 0; i <= 400; i++){
-    const d = new Date(today);
-    d.setDate(d.getDate() + i);
+    const d = new Date(today); d.setDate(d.getDate() + i);
     const hp = hijriParts(d);
     if(hp.month === targetMonth && hp.day === targetDay) return d;
   }
   return null;
 }
 
+/* --- تحويل 24 ↔ 12 --- */
+function to12Hour(h24, m){
+  const period = h24 >= 12 ? 'م' : 'ص';
+  const h12 = h24 % 12 || 12;
+  return {hour12: h12, minute: m, period, display: `${h12}:${String(m).padStart(2,'0')} ${period}`};
+}
+function to24Hour(h12, period){
+  if(period === 'AM') return h12 === 12 ? 0 : h12;
+  return h12 === 12 ? 12 : h12 + 12;
+}
+
 /* ============================================================
-   3) الساعة والتواريخ
+   3) الإذن
+   ============================================================ */
+let dateAllowed = false;
+
+function askPermission(){
+  document.getElementById('permOverlay').classList.remove('hidden');
+}
+function grantPermission(){
+  dateAllowed = true;
+  document.getElementById('permOverlay').classList.add('hidden');
+  document.getElementById('deniedWarning').style.display = 'none';
+  refreshDayData();
+}
+function denyPermission(){
+  dateAllowed = false;
+  document.getElementById('permOverlay').classList.add('hidden');
+  document.getElementById('deniedWarning').style.display = 'block';
+  refreshDayData();
+}
+
+document.getElementById('allowPermBtn').addEventListener('click', grantPermission);
+document.getElementById('denyPermBtn').addEventListener('click', denyPermission);
+document.getElementById('reallowBtn').addEventListener('click', grantPermission);
+
+/* ============================================================
+   4) الساعة والتواريخ
    ============================================================ */
 function updateClock(){
   const now = new Date();
-  const hh = String(now.getHours()).padStart(2,'0');
-  const mm = String(now.getMinutes()).padStart(2,'0');
-  const ss = String(now.getSeconds()).padStart(2,'0');
-  document.getElementById('clock').textContent = `${hh}:${mm}:${ss}`;
+  const h24 = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+  const h12 = h24 % 12 || 12;
+  const period = h24 >= 12 ? 'م' : 'ص';
+  document.getElementById('clockHMS').textContent =
+    `${String(h12).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  document.getElementById('clockPeriod').textContent = period;
 }
 
 function renderDates(){
+  if(!dateAllowed){
+    document.getElementById('gDate').textContent = 'غير متاح';
+    document.getElementById('hDate').textContent = 'غير متاح';
+    document.getElementById('weekdayDate').textContent = 'غير متاح';
+    return;
+  }
   const now = new Date();
   document.getElementById('gDate').textContent = fmtGreg(now);
   document.getElementById('hDate').textContent = fmtHijri(now) + ' هـ';
@@ -485,7 +770,7 @@ function renderDates(){
 }
 
 /* ============================================================
-   4) المنبهات
+   5) المنبهات
    ============================================================ */
 let alarms = [];
 const rungKeys = new Set();
@@ -493,29 +778,38 @@ const rungKeys = new Set();
 function loadAlarms(){
   try{ alarms = JSON.parse(localStorage.getItem('alarms') || '[]'); }
   catch(e){ alarms = []; }
-  alarms.forEach(a => { if(!a.sound) a.sound = 'default'; });
+  alarms.forEach(a => {
+    if(!a.sound) a.sound = 'default';
+    if(typeof a.repeat !== 'boolean') a.repeat = true;
+  });
 }
 function saveAlarms(){ localStorage.setItem('alarms', JSON.stringify(alarms)); }
+
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 
 async function renderAlarms(){
   const box = document.getElementById('alarmList');
   if(!alarms.length){
-    box.innerHTML = '<div class="empty">لا توجد منبهات بعد — أضف أول منبه 👆</div>';
+    box.innerHTML = '<div class="empty">لا توجد منبهات بعد — اضبط الوقت واضغط "بدء" 👆</div>';
   } else {
     alarms.sort((a,b) => a.time.localeCompare(b.time));
     const customSnd = await getSound('custom');
     const customName = customSnd ? customSnd.name : null;
 
     box.innerHTML = alarms.map(a => {
+      const {hour12, minute, period} = to12Hour(parseInt(a.time.split(':')[0],10),
+                                                  parseInt(a.time.split(':')[1],10));
       const sndLabel = a.sound === 'custom'
-        ? (customName ? `🎵 ${escapeHtml(customName)}` : '🎵 صوت مخصص (غير متوفر)')
-        : '🔔 جرس افتراضي';
+        ? (customName ? `🎵 ${escapeHtml(customName)}` : '🎵 غير متوفر')
+        : '🔔 افتراضي';
       return `
       <div class="alarm ${a.enabled ? '' : 'off'}">
-        <div class="t">${a.time}</div>
+        <div class="t">${hour12}:${String(minute).padStart(2,'0')} <span class="p">${period}</span></div>
         <div class="info">
           <div class="lbl">${a.label ? escapeHtml(a.label) : 'منبه'}</div>
-          <div class="sound">${sndLabel}</div>
+          <div class="meta">${sndLabel} ${a.repeat ? '• 🔁 متكرر' : ''}</div>
         </div>
         <div class="acts">
           <button class="ghost small" data-toggle="${a.id}">${a.enabled ? 'إيقاف' : 'تشغيل'}</button>
@@ -527,26 +821,27 @@ async function renderAlarms(){
   updateNextAlarmBadge();
 }
 
-function escapeHtml(s){
-  return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+function addAlarmFromForm(){
+  const hour12 = parseInt(document.getElementById('alarmHour').value, 10);
+  const minute = parseInt(document.getElementById('alarmMin').value, 10);
+  const period = document.getElementById('alarmPeriod').value;
+  const h24 = to24Hour(hour12, period);
+  const time24 = `${String(h24).padStart(2,'0')}:${String(minute).padStart(2,'0')}`;
+  const label = document.getElementById('alarmLabel').value.trim();
+  const soundSel = document.getElementById('alarmSoundSelect').value;
+  const repeat = document.getElementById('alarmRepeat').checked;
 
-function addAlarm(){
-  const timeEl  = document.getElementById('alarmTime');
-  const labelEl = document.getElementById('alarmLabel');
-  if(!timeEl.value) return;
-  const soundChoice = document.getElementById('soundName').dataset.hasCustom === '1'
-    ? 'custom' : 'default';
   alarms.push({
     id: Date.now().toString(36) + Math.random().toString(36).slice(2,6),
-    time: timeEl.value,
-    label: labelEl.value.trim(),
-    sound: soundChoice,
+    time: time24,
+    label,
+    sound: soundSel,
+    repeat,
     enabled: true
   });
   saveAlarms();
   renderAlarms();
-  labelEl.value = '';
+  document.getElementById('alarmLabel').value = '';
 }
 
 function updateNextAlarmBadge(){
@@ -578,67 +873,90 @@ function checkAlarms(now){
     const key = `${a.id}|${dayKey}|${timeStr}`;
     if(rungKeys.has(key)) return;
     rungKeys.add(key);
-    triggerAlarm(a.label || 'منبه', a.time, a.sound);
+    triggerAlarm(a.label || 'منبه', a.time, a.sound, a.id, a.repeat);
   });
 }
 
 /* ============================================================
-   5) إطلاق الرنين
+   6) إطلاق الرنين
    ============================================================ */
-function triggerAlarm(title, subtitle, soundType){
-  document.getElementById('modalTitle').textContent = '🔔 ' + title;
-  document.getElementById('modalSub').textContent = subtitle || '';
-  document.getElementById('overlay').classList.remove('hidden');
+function triggerAlarm(title, time24, soundType, alarmId, repeat){
+  const [h, m] = time24.split(':').map(Number);
+  const {display} = to12Hour(h, m);
+  document.getElementById('ringTitle').textContent = title;
+  document.getElementById('ringSub').textContent = 'حان وقت المنبه';
+  document.getElementById('ringTime').textContent = display;
+  document.getElementById('ringOverlay').classList.remove('hidden');
   if(soundType === 'custom') startRingCustom();
   else startRingDefault();
-}
-document.getElementById('stopBtn').addEventListener('click', () => {
-  stopRing();
-  document.getElementById('overlay').classList.add('hidden');
-});
 
-/* ============================================================
-   6) رفع الصوت المخصص
-   ============================================================ */
-document.getElementById('soundFile').addEventListener('change', async (e) => {
-  const file = e.target.files[0];
-  if(!file) return;
-  const nameEl = document.getElementById('soundName');
-  nameEl.textContent = '⏳ جاري الحفظ...';
-  try{
-    await saveSound('custom', file, file.name);
-    nameEl.textContent = `✅ ${file.name}`;
-    nameEl.dataset.hasCustom = '1';
-    const url = URL.createObjectURL(file);
-    const preview = document.getElementById('soundPreview');
-    preview.src = url;
-    preview.volume = 0.5;
-    try{ await preview.play(); }catch(e){}
-    setTimeout(() => { try{ preview.pause(); preview.currentTime = 0; }catch(e){} }, 2000);
-    renderAlarms();
-  }catch(err){
-    nameEl.textContent = '❌ فشل الحفظ';
-    console.error(err);
+  // حفظ معرف المنبه الحالي للإيقاف
+  document.getElementById('ringOverlay').dataset.alarmId = alarmId || '';
+  document.getElementById('ringOverlay').dataset.repeat = repeat ? '1' : '0';
+}
+
+document.getElementById('ringStopBtn').addEventListener('click', () => {
+  stopRing();
+  const overlay = document.getElementById('ringOverlay');
+  const alarmId = overlay.dataset.alarmId;
+  const repeat = overlay.dataset.repeat === '1';
+  overlay.classList.add('hidden');
+
+  // لو غير متكرر → عطّل المنبه
+  if(alarmId && !repeat){
+    const a = alarms.find(x => x.id === alarmId);
+    if(a){ a.enabled = false; saveAlarms(); renderAlarms(); }
   }
 });
 
 /* ============================================================
-   7) المؤقت
+   7) رفع الصوت المخصص
+   ============================================================ */
+document.getElementById('soundFile').addEventListener('change', async (e) => {
+  const file = e.target.files[0];
+  if(!file) return;
+  try{
+    await saveSound('custom', file, file.name);
+    flashAlert(`✅ تم حفظ الصوت: ${file.name}`);
+    // بدّل الاختيار لصوت مخصص
+    document.getElementById('alarmSoundSelect').value = 'custom';
+    document.getElementById('timerSoundSelect').value = 'custom';
+    renderAlarms();
+  }catch(err){
+    flashAlert('❌ فشل حفظ الصوت');
+    console.error(err);
+  }
+});
+
+document.getElementById('alarmUploadBtn').addEventListener('click', () => {
+  document.getElementById('soundFile').click();
+});
+
+/* معاينة */
+document.getElementById('alarmPreviewBtn').addEventListener('click', () => {
+  previewSound(document.getElementById('alarmSoundSelect').value);
+});
+
+/* ============================================================
+   8) المؤقت
    ============================================================ */
 let timerInterval = null, timerRemaining = 0, timerRunning = false;
 
 function renderTimer(){
-  const m = Math.floor(timerRemaining / 60);
+  const h = Math.floor(timerRemaining / 3600);
+  const m = Math.floor((timerRemaining % 3600) / 60);
   const s = timerRemaining % 60;
   document.getElementById('timerDisplay').textContent =
-    `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
 }
+
 function startTimer(){
   if(timerRunning) return;
   if(timerRemaining <= 0){
-    const mins = parseInt(document.getElementById('timerMin').value, 10) || 0;
-    const secs = parseInt(document.getElementById('timerSec').value, 10) || 0;
-    timerRemaining = mins * 60 + secs;
+    const h = parseInt(document.getElementById('timerH').value, 10) || 0;
+    const m = parseInt(document.getElementById('timerM').value, 10) || 0;
+    const s = parseInt(document.getElementById('timerS').value, 10) || 0;
+    timerRemaining = h * 3600 + m * 60 + s;
   }
   if(timerRemaining <= 0) return;
   timerRunning = true;
@@ -647,8 +965,8 @@ function startTimer(){
     renderTimer();
     if(timerRemaining <= 0){
       clearInterval(timerInterval); timerInterval = null; timerRunning = false;
-      const sndType = document.getElementById('timerSound').value;
-      triggerAlarm('انتهى المؤقت', '00:00', sndType);
+      const sndType = document.getElementById('timerSoundSelect').value;
+      triggerAlarm('انتهى المؤقت', '00:00', sndType, null, true);
     }
   }, 1000);
 }
@@ -659,10 +977,9 @@ function pauseTimer(){
 function resetTimer(){ pauseTimer(); timerRemaining = 0; renderTimer(); }
 
 /* ============================================================
-   8) الجدول الشهري الهجري + سنن الصيام
+   9) الجدول الشهري الهجري
    ============================================================ */
 function fastingReason(day, month, weekday){
-  // weekday: 0=أحد، 1=اثنين، ... 6=سبت
   const reasons = [];
   if(weekday === 1) reasons.push({emoji:'📆', label:'الاثنين'});
   if(weekday === 4) reasons.push({emoji:'📆', label:'الخميس'});
@@ -674,55 +991,50 @@ function fastingReason(day, month, weekday){
 }
 
 function renderHijriCalendar(){
+  if(!dateAllowed){
+    document.getElementById('hijriMonthTitle').textContent = 'غير متاح';
+    document.getElementById('weekdayDisplay').textContent = 'غير متاح';
+    document.getElementById('hijriTodayDisplay').textContent = 'غير متاح';
+    document.getElementById('gregTodayDisplay').textContent = 'غير متاح';
+    document.getElementById('hijriCalendar').innerHTML = '';
+    document.getElementById('fastCountBadge').textContent = '';
+    return;
+  }
+
   const today = new Date(); today.setHours(0,0,0,0);
   const hp = hijriParts(today);
-  const todayDay = hp.day;
-  const todayMonth = hp.month;
-  const todayYear = hp.year;
-  const todayWeekday = today.getDay();   // 0=أحد ... 6=سبت
-
+  const todayDay = hp.day, todayMonth = hp.month, todayYear = hp.year;
+  const todayWeekday = today.getDay();
   const monthName = HIJRI_MONTHS[todayMonth - 1];
 
-  // عنوان الشهر
   document.getElementById('hijriMonthTitle').textContent = `${monthName} ${todayYear} هـ`;
-
-  // معلومات اليوم
   document.getElementById('weekdayDisplay').textContent = fmtWeek(today);
   document.getElementById('hijriTodayDisplay').textContent = `${todayDay} ${monthName} ${todayYear} هـ`;
   document.getElementById('gregTodayDisplay').textContent = fmtGreg(today);
 
-  // يوم الأسبوع لأول يوم في الشهر الهجري
-  // نرجع (todayDay - 1) أيام من اليوم
   const day1Weekday = ((todayWeekday - (todayDay - 1)) % 7 + 7) % 7;
 
-  // عدد أيام الشهر (29 أو 30)
   let daysInMonth = 29;
   for(let testDay = 30; testDay >= 29; testDay--){
     const testDate = new Date(today);
     testDate.setDate(today.getDate() + (testDay - todayDay));
     const thp = hijriParts(testDate);
     if(thp.month === todayMonth && thp.year === todayYear){
-      daysInMonth = testDay;
-      break;
+      daysInMonth = testDay; break;
     }
   }
 
-  // رؤوس الأعمدة (RTL: السبت أولاً ثم الأحد ... الجمعة)
   const weekdayNames = ['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
-  // JS getDay: 6=السبت → عمود 0، 0=الأحد → عمود 1، ... 5=الجمعة → عمود 6
   const jsDayToCol = jd => (jd + 1) % 7;
 
-  // بداية الشبكة
   let html = '<thead><tr>';
   weekdayNames.forEach(w => html += `<th>${w}</th>`);
   html += '</tr></thead><tbody><tr>';
 
-  // خلايا فارغة قبل أول يوم
   const startCol = jsDayToCol(day1Weekday);
   for(let i = 0; i < startCol; i++) html += '<td class="empty"></td>';
 
-  let col = startCol;
-  let fastingCount = 0;
+  let col = startCol, fastingCount = 0;
 
   for(let d = 1; d <= daysInMonth; d++){
     const weekday = (day1Weekday + d - 1) % 7;
@@ -733,7 +1045,7 @@ function renderHijriCalendar(){
     if(isToday) cls.push('today');
 
     const badgesHtml = reasons.length
-      ? `<div class="fast-badges">${reasons.map(r => `<span class="fast-badge" title="${r.label}">${r.emoji} ${r.label}</span>`).join('')}</div>`
+      ? `<div class="fast-badges">${reasons.map(r => `<span class="fast-badge">${r.emoji} ${r.label}</span>`).join('')}</div>`
       : '';
 
     html += `<td class="${cls.join(' ')}">
@@ -742,12 +1054,8 @@ function renderHijriCalendar(){
     </td>`;
 
     col++;
-    if(col === 7 && d < daysInMonth){
-      html += '</tr><tr>';
-      col = 0;
-    }
+    if(col === 7 && d < daysInMonth){ html += '</tr><tr>'; col = 0; }
   }
-  // إكمال الصف الأخير
   while(col < 7){ html += '<td class="empty"></td>'; col++; }
   html += '</tr></tbody>';
 
@@ -756,7 +1064,7 @@ function renderHijriCalendar(){
 }
 
 /* ============================================================
-   9) المناسبات الإسلامية (بدون المولد النبوي)
+   10) المناسبات (بدون المولد النبوي)
    ============================================================ */
 const EVENTS = [
   { m:1,  d:1,  name:'رأس السنة الهجرية',            icon:'🌙' },
@@ -772,6 +1080,7 @@ const EVENTS = [
 
 function renderEvents(){
   const box = document.getElementById('eventList');
+  if(!dateAllowed){ box.innerHTML = '<div class="empty">التاريخ غير متاح</div>'; return; }
 
   const list = EVENTS.map(ev => {
     const date = nextHijriOccurrence(ev.m, ev.d);
@@ -793,7 +1102,67 @@ function renderEvents(){
 }
 
 /* ============================================================
-   10) التهيئة والتحديث
+   11) تعبئة القوائم المنسدلة
+   ============================================================ */
+function populateTimeSelects(){
+  // ساعات المنبه 1-12
+  const ah = document.getElementById('alarmHour');
+  for(let i = 1; i <= 12; i++){
+    const o = document.createElement('option');
+    o.value = i; o.textContent = i;
+    if(i === 7) o.selected = true;
+    ah.appendChild(o);
+  }
+  // دقائق المنبه 0-59
+  const am = document.getElementById('alarmMin');
+  for(let i = 0; i < 60; i++){
+    const o = document.createElement('option');
+    o.value = i; o.textContent = String(i).padStart(2,'0');
+    am.appendChild(o);
+  }
+  // ساعات المؤقت 0-23
+  const th = document.getElementById('timerH');
+  for(let i = 0; i <= 23; i++){
+    const o = document.createElement('option');
+    o.value = i; o.textContent = String(i).padStart(2,'0');
+    th.appendChild(o);
+  }
+  // دقائق المؤقت 0-59
+  const tm = document.getElementById('timerM');
+  for(let i = 0; i < 60; i++){
+    const o = document.createElement('option');
+    o.value = i; o.textContent = String(i).padStart(2,'0');
+    if(i === 5) o.selected = true;
+    tm.appendChild(o);
+  }
+  // ثواني المؤقت 0-59
+  const ts = document.getElementById('timerS');
+  for(let i = 0; i < 60; i++){
+    const o = document.createElement('option');
+    o.value = i; o.textContent = String(i).padStart(2,'0');
+    ts.appendChild(o);
+  }
+}
+
+/* ===== أزرار +/- ===== */
+function handleStep(btn){
+  const selectId = btn.dataset.step;
+  const dir = parseInt(btn.dataset.dir, 10);
+  const sel = document.getElementById(selectId);
+  const options = sel.options;
+  let idx = sel.selectedIndex + dir;
+  if(idx < 0) idx = options.length - 1;
+  if(idx >= options.length) idx = 0;
+  sel.selectedIndex = idx;
+}
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-step]');
+  if(btn){ handleStep(btn); }
+});
+
+/* ============================================================
+   12) التهيئة
    ============================================================ */
 function refreshDayData(){
   renderDates();
@@ -804,22 +1173,13 @@ function refreshDayData(){
 async function init(){
   await openDB();
   loadAlarms();
-
-  try{
-    const snd = await getSound('custom');
-    const nameEl = document.getElementById('soundName');
-    if(snd){
-      nameEl.textContent = `✅ ${snd.name}`;
-      nameEl.dataset.hasCustom = '1';
-    }
-  }catch(e){}
+  populateTimeSelects();
 
   await renderAlarms();
   refreshDayData();
   renderTimer();
   updateClock();
 
-  // الساعة + فحص المنبهات كل ثانية
   setInterval(() => {
     const now = new Date();
     updateClock();
@@ -827,14 +1187,19 @@ async function init(){
     updateNextAlarmBadge();
   }, 1000);
 
-  // تحديث بيانات الأيام كل دقيقة
   setInterval(refreshDayData, 60000);
+
+  // أظهر نافذة الإذن
+  askPermission();
 }
 
 /* ===== ربط الأزرار ===== */
-document.getElementById('addAlarmBtn').addEventListener('click', addAlarm);
+document.getElementById('addAlarmBtn').addEventListener('click', addAlarmFromForm);
 document.getElementById('alarmLabel').addEventListener('keydown', e => {
-  if(e.key === 'Enter') addAlarm();
+  if(e.key === 'Enter') addAlarmFromForm();
+});
+document.getElementById('testAlarmBtn').addEventListener('click', () => {
+  previewSound(document.getElementById('alarmSoundSelect').value);
 });
 
 document.getElementById('alarmList').addEventListener('click', e => {
@@ -846,8 +1211,7 @@ document.getElementById('alarmList').addEventListener('click', e => {
   }
   if(delId){
     alarms = alarms.filter(x => x.id !== delId);
-    saveAlarms();
-    renderAlarms();
+    saveAlarms(); renderAlarms();
   }
 });
 
