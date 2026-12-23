@@ -85,7 +85,6 @@
   }
   .period-select:focus{border-color:#d4af37}
 
-  /* ===== شريط العد التنازلي ===== */
   .countdown-bar{
     background:linear-gradient(135deg,#1a2d1f,#16241a);
     border:1px solid #6fe0a0;border-radius:12px;
@@ -108,7 +107,6 @@
   }
   .countdown-bar.empty .time{color:#6e7681;font-size:1.2rem}
 
-  /* ===== صف الصوت ===== */
   .sound-row{
     display:flex;gap:8px;align-items:center;flex-wrap:wrap;
     background:#0d1117;border:1px solid #2d3540;border-radius:10px;
@@ -162,9 +160,7 @@
     font-size:.82rem;color:#8b949e;margin-bottom:8px;
     display:flex;align-items:center;gap:6px;
   }
-  .repeat-options{
-    display:flex;gap:6px;flex-wrap:wrap;
-  }
+  .repeat-options{display:flex;gap:6px;flex-wrap:wrap}
   .repeat-chip{
     padding:6px 12px;border-radius:999px;font-size:.78rem;
     background:#161b22;border:1px solid #2d3540;color:#8b949e;
@@ -186,7 +182,6 @@
     background:#2ecc71;color:#04220f;border-color:#2ecc71;font-weight:700;
   }
 
-  /* ===== تكرار الصوت (مختلف) ===== */
   .sound-repeat-box{
     background:linear-gradient(135deg,#2d2410,#1a1a0a);
     border:1px solid #d4af37;border-radius:10px;
@@ -204,7 +199,6 @@
     background:#d4af37;color:#1a1a0a;border-color:#d4af37;
   }
 
-  /* ===== قائمة المنبهات ===== */
   .alarm{
     display:flex;align-items:center;gap:10px;background:#0d1117;
     border:1px solid #2d3540;border-radius:12px;padding:12px 14px;margin-bottom:8px;
@@ -228,7 +222,6 @@
 
   .empty{color:#6e7681;font-size:.85rem;text-align:center;padding:18px 0}
 
-  /* ===== المؤقت ===== */
   .timer-display{
     font-size:2.8rem;font-weight:800;text-align:center;direction:ltr;
     font-variant-numeric:tabular-nums;color:#6fe0a0;margin:6px 0 8px;
@@ -238,6 +231,66 @@
     display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap;
   }
   .timer-actions button{flex:1;min-width:80px}
+
+  /* ===== مواقيت الصلاة ===== */
+  .prayer-grid{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;
+  }
+  .prayer-item{
+    background:#0d1117;border:1px solid #2d3540;border-radius:12px;
+    padding:14px 10px;text-align:center;
+    transition:.2s;
+  }
+  .prayer-item.next{
+    border-color:#6fe0a0;
+    box-shadow:0 0 16px rgba(111,224,160,.25);
+    background:linear-gradient(145deg,#1a2d1f,#16241a);
+  }
+  .prayer-item .p-name{font-size:.82rem;color:#8b949e;margin-bottom:6px}
+  .prayer-item .p-time{
+    font-size:1.4rem;font-weight:800;color:#6fe0a0;direction:ltr;
+    font-variant-numeric:tabular-nums;
+  }
+  .prayer-item .p-extra{font-size:.68rem;color:#d4af37;margin-top:4px}
+
+  .prayer-location{
+    display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+    background:#0d1117;border:1px solid #2d3540;border-radius:10px;
+    padding:8px 12px;margin-bottom:14px;font-size:.82rem;color:#8b949e;
+  }
+  .prayer-location select{
+    background:#161b22;border:1px solid #2d3540;color:#e6edf3;
+    padding:6px 10px;border-radius:8px;font-family:inherit;font-size:.82rem;
+    outline:none;cursor:pointer;
+  }
+
+  .prayer-next-bar{
+    background:linear-gradient(135deg,#1a2d1f,#16241a);
+    border:1px solid #6fe0a0;border-radius:12px;
+    padding:12px 16px;margin-bottom:14px;text-align:center;
+  }
+  .prayer-next-bar .lbl{font-size:.78rem;color:#8b949e;margin-bottom:4px}
+  .prayer-next-bar .time{
+    font-size:1.4rem;font-weight:800;color:#6fe0a0;
+    direction:ltr;font-variant-numeric:tabular-nums;
+  }
+  .prayer-next-bar .name{font-size:.85rem;color:#d4af37;margin-top:4px}
+
+  /* ===== التقويم الشهري مع التنقل ===== */
+  .calendar-nav{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    margin-bottom:12px;
+  }
+  .calendar-nav button{
+    background:#0d1117;color:#6fe0a0;border:1px solid #2d3540;
+    width:40px;height:40px;border-radius:10px;font-size:1.2rem;
+    cursor:pointer;transition:.15s;display:flex;align-items:center;justify-content:center;
+    padding:0;
+  }
+  .calendar-nav button:hover{background:#1c2530;border-color:#6fe0a0}
+  .calendar-nav .month-title{
+    font-size:1.1rem;font-weight:700;color:#d4af37;min-width:180px;text-align:center;
+  }
 
   .today-info{
     display:flex;gap:10px;flex-wrap:wrap;justify-content:center;
@@ -378,9 +431,23 @@
     font-size:.88rem;outline:none;cursor:pointer;flex:1;min-width:180px;
   }
   .calendar-settings select:focus{border-color:#d4af37}
+
+  /* زر التنزيل */
+  .download-btn{
+    position:fixed;bottom:20px;left:20px;z-index:50;
+    background:#0d1117;border:1px solid #d4af37;color:#d4af37;
+    padding:12px 20px;border-radius:12px;font-family:inherit;
+    font-size:.9rem;font-weight:700;cursor:pointer;
+    transition:.2s;display:flex;align-items:center;gap:8px;
+    box-shadow:0 4px 20px rgba(0,0,0,.5);
+  }
+  .download-btn:hover{background:#d4af37;color:#1a1a0a}
 </style>
 </head>
 <body>
+
+<!-- مكتبة Adhan.js لحساب مواقيت الصلاة -->
+<script src="https://unpkg.com/adhan@4.3.2/lib/bundles/adhan.js"></script>
 
 <div class="overlay" id="permOverlay">
   <div class="modal">
@@ -425,7 +492,6 @@
     <div class="card full">
       <h2>⏰ المنبهات <span class="badge" id="nextAlarmBadge">لا يوجد</span></h2>
 
-      <!-- شريط العد التنازلي للمنبه الحالي -->
       <div class="countdown-bar empty" id="alarmCountdown">
         <div class="lbl">⏱️ سيرن المنبه بعد</div>
         <div class="time" id="alarmCountdownTime">--:--:--</div>
@@ -472,7 +538,6 @@
         <input type="text" id="alarmLabel" placeholder="اللقب (مثل: صلاة الفجر)" maxlength="30">
       </div>
 
-      <!-- تكرار الموعد -->
       <div class="repeat-box">
         <div class="repeat-head">🔁 تكرار الموعد (متى يرن)</div>
         <div class="repeat-options" id="alarmRepeatOptions">
@@ -492,7 +557,6 @@
         </div>
       </div>
 
-      <!-- تكرار الصوت (جديد) -->
       <div class="sound-repeat-box">
         <div class="repeat-head">🔊 تكرار الصوت (كيف يرن)</div>
         <div class="repeat-options" id="alarmSoundRepeatOptions">
@@ -516,7 +580,6 @@
     <div class="card full">
       <h2>⏳ مؤقت العد التنازلي</h2>
 
-      <!-- شريط العد التنازلي -->
       <div class="countdown-bar empty" id="timerCountdown">
         <div class="lbl">⏱️ سينتهي المؤقت بعد</div>
         <div class="time" id="timerCountdownTime">00:00:00</div>
@@ -568,7 +631,6 @@
         </div>
       </div>
 
-      <!-- تكرار الصوت للمؤقت (جديد) -->
       <div class="sound-repeat-box">
         <div class="repeat-head">🔊 تكرار الصوت (كيف يرن)</div>
         <div class="repeat-options" id="timerSoundRepeatOptions">
@@ -586,7 +648,45 @@
       <div class="note">⏱️ المؤقت يعمل طالما الصفحة مفتوحة.</div>
     </div>
 
-    <!-- ===== 3) الجدول الشهري ===== -->
+    <!-- ===== 3) مواقيت الصلاة (جديد) ===== -->
+    <div class="card full">
+      <h2>🕌 مواقيت الصلاة — <span id="prayerLocationDisplay" style="color:#6fe0a0;font-weight:700">بغداد</span>
+        <span class="badge" id="prayerMethodBadge"></span>
+      </h2>
+
+      <div class="prayer-location">
+        <label>📍 الموقع:</label>
+        <select id="prayerCitySelect">
+          <option value="baghdad" selected>بغداد</option>
+          <option value="basra">البصرة</option>
+          <option value="mosul">الموصل</option>
+          <option value="erbil">أربيل</option>
+          <option value="najaf">النجف</option>
+          <option value="karbala">كربلاء</option>
+        </select>
+        <label style="margin-inline-start:12px">📐 طريقة الحساب:</label>
+        <select id="prayerMethodSelect">
+          <option value="MuslimWorldLeague" selected>رابطة العالم الإسلامي</option>
+          <option value="UmmAlQura">أم القرى (السعودية)</option>
+          <option value="Egyptian">الهيئة المصرية العامة للمساحة</option>
+          <option value="Karachi">جامعة العلوم الإسلامية بكراتشي</option>
+        </select>
+      </div>
+
+      <div class="prayer-next-bar" id="prayerNextBar">
+        <div class="lbl">⏳ الصلاة القادمة</div>
+        <div class="time" id="prayerNextTime">--:--:--</div>
+        <div class="name" id="prayerNextName">—</div>
+      </div>
+
+      <div class="prayer-grid" id="prayerGrid"></div>
+
+      <div class="note">
+        🕌 المواقيت محسوبة فلكياً حسب إحداثيات المدينة وطريقة الحساب المختارة. قد تختلف بدقائق عن التقويم المحلي.
+      </div>
+    </div>
+
+    <!-- ===== 4) التقويم الشهري (معدّل) ===== -->
     <div class="card full">
       <h2>🤲 سنن الصيام — <span id="hijriMonthTitle" style="color:#6fe0a0;font-weight:700">—</span>
         <span class="badge" id="fastCountBadge"></span>
@@ -596,7 +696,7 @@
         <label>📐 التقويم الهجري:</label>
         <select id="calendarType">
           <option value="islamic-umalqura">أم القرى (السعودية)</option>
-          <option value="islamic-civil">مدني (العراق الرسمي)</option>
+          <option value="islamic-civil" selected>مدني (العراق الرسمي)</option>
           <option value="islamic">تقويم هجري عام (رؤية الهلال)</option>
         </select>
       </div>
@@ -607,6 +707,13 @@
         <span class="seg">هجري: <b id="hijriTodayDisplay">—</b></span>
         <span class="seg">•</span>
         <span class="seg">ميلادي: <b id="gregTodayDisplay">—</b></span>
+      </div>
+
+      <!-- أزرار التنقل بين الأشهر -->
+      <div class="calendar-nav">
+        <button id="prevMonthBtn" title="الشهر السابق">‹</button>
+        <div class="month-title" id="calendarMonthTitle">—</div>
+        <button id="nextMonthBtn" title="الشهر التالي">›</button>
       </div>
 
       <div class="calendar-wrap">
@@ -623,11 +730,11 @@
       </div>
 
       <div class="note">
-        💡 إذا كان التاريخ الهجري لا يطابق جهازك، جرّب تغيير التقويم أعلاه.
+        💡 يمكنك التنقل بين الأشهر باستخدام الأسهم. الأيام الخضراء هي أيام الصيام المسنونة.
       </div>
     </div>
 
-    <!-- ===== 4) المناسبات ===== -->
+    <!-- ===== 5) المناسبات ===== -->
     <div class="card full">
       <h2>🕌 المناسبات الإسلامية القادمة</h2>
       <div class="events-grid" id="eventList"></div>
@@ -636,6 +743,11 @@
 
   </div>
 </div>
+
+<!-- زر تنزيل الموقع -->
+<button class="download-btn" id="downloadSiteBtn">
+  ⬇️ تنزيل الموقع (HTML)
+</button>
 
 <div class="overlay hidden" id="ringOverlay">
   <div class="modal">
@@ -697,11 +809,11 @@ async function getAllSounds(){
 }
 
 /* ============================================================
-   1) محرّك الصوت — يدعم التكرار أو المرة الواحدة
+   1) محرّك الصوت
    ============================================================ */
 let audioCtx = null, ringTimer = null, customAudioEl = null;
 let previewAudioEl = null, previewStopTimeout = null;
-let currentRingMode = 'repeat';   // 'repeat' أو 'once'
+let currentRingMode = 'repeat';
 
 function getCtx(){
   if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -734,9 +846,7 @@ function startRingDefault(repeatMode){
   if(currentRingMode === 'repeat'){
     ringTimer = setInterval(ringOnce, 1700);
   }
-  // لو 'once' → ringOnce فقط ثم يتوقف تلقائياً
 }
-
 async function startRingCustom(soundId, repeatMode){
   stopRing();
   currentRingMode = repeatMode || 'repeat';
@@ -748,23 +858,19 @@ async function startRingCustom(soundId, repeatMode){
   customAudioEl.loop = (currentRingMode === 'repeat');
   customAudioEl.volume = 1;
   try{ await customAudioEl.play(); }catch(e){}
-  // لو 'once' → لا حلقة تكرار
   if(currentRingMode === 'repeat'){
     ringTimer = setInterval(async () => {
       if(customAudioEl.paused){ try{ await customAudioEl.play(); }catch(e){} }
     }, 3000);
   }
 }
-
 function stopRing(){
   if(ringTimer){ clearInterval(ringTimer); ringTimer = null; }
   if(customAudioEl){ try{ customAudioEl.pause(); customAudioEl.currentTime = 0; }catch(e){} }
 }
-
 async function previewSound(soundValue){
   if(previewStopTimeout){ clearTimeout(previewStopTimeout); previewStopTimeout = null; }
   if(previewAudioEl){ try{ previewAudioEl.pause(); previewAudioEl.currentTime = 0; }catch(e){} }
-
   if(soundValue && soundValue !== 'default'){
     const snd = await getSound(soundValue);
     if(!snd || !snd.blob){ flashAlert('هذا الصوت غير موجود'); return; }
@@ -782,7 +888,6 @@ async function previewSound(soundValue){
     setTimeout(ringOnce, 1200);
   }
 }
-
 function flashAlert(msg){
   const div = document.createElement('div');
   div.textContent = msg;
@@ -802,7 +907,7 @@ function flashAlert(msg){
 const HIJRI_MONTHS = ['محرم','صفر','ربيع الأول','ربيع الآخر','جمادى الأولى',
                       'جمادى الآخرة','رجب','شعبان','رمضان','شوال','ذو القعدة','ذو الحجة'];
 
-let currentCalendar = 'islamic-umalqura';
+let currentCalendar = 'islamic-civil';
 let hijriNumericFmt, hijriArFmt, gregArFmt, weekArFmt;
 
 function initDateFormatters(){
@@ -814,7 +919,6 @@ function initDateFormatters(){
     {day:'numeric', month:'long', year:'numeric'});
   weekArFmt = new Intl.DateTimeFormat('ar-EG', {weekday:'long'});
 }
-
 function hijriParts(date){
   const out = {};
   for(const p of hijriNumericFmt.formatToParts(date)){
@@ -942,23 +1046,18 @@ function repeatLabel(a){
   }
   return '';
 }
-
 function soundRepeatLabel(sr){
   return sr === 'once' ? '⏹️ مرة واحدة' : '🔁 متكرر';
 }
-
-/** يحسب الأقرب لمنبه معيّن (بالمللي ثانية) */
 function nextAlarmTimestamp(a, now){
   const [h, m] = a.time.split(':').map(Number);
-  // للأيام السبعة القادمة
   for(let offset = 0; offset <= 7; offset++){
     const test = new Date(now);
     test.setDate(test.getDate() + offset);
     test.setHours(h, m, 0, 0);
     if(test <= now) continue;
-
     if(a.repeat === 'once'){
-      if(offset > 0) return null; // مرة واحدة فقط اليوم
+      if(offset > 0) return null;
     } else if(a.repeat === 'workdays'){
       const wd = test.getDay();
       if(wd === 5 || wd === 6) continue;
@@ -970,8 +1069,6 @@ function nextAlarmTimestamp(a, now){
   }
   return null;
 }
-
-/** يحوّل فرق المللي ثانية إلى "HH:MM:SS" */
 function formatHMS(ms){
   if(ms < 0) ms = 0;
   const totalSec = Math.floor(ms / 1000);
@@ -998,7 +1095,6 @@ function loadAlarms(){
   });
 }
 function saveAlarms(){ localStorage.setItem('alarms', JSON.stringify(alarms)); }
-
 function escapeHtml(s){
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
@@ -1021,7 +1117,6 @@ async function renderAlarms(){
         ? '🔔 افتراضي'
         : (soundsMap[a.sound] ? `🎵 ${escapeHtml(soundsMap[a.sound])}` : '🎵 غير متوفر');
 
-      // حساب الوقت المتبقي
       let remainHtml = '';
       if(a.enabled){
         const next = nextAlarmTimestamp(a, now);
@@ -1090,7 +1185,6 @@ function addAlarmFromForm(){
   document.getElementById('alarmLabel').value = '';
 }
 
-/* شريط العد التنازلي للمنبه القادم */
 function updateAlarmCountdown(){
   const bar = document.getElementById('alarmCountdown');
   const timeEl = document.getElementById('alarmCountdownTime');
@@ -1160,7 +1254,7 @@ function checkAlarms(now){
 }
 
 /* ============================================================
-   8) مودال الرنين — يدعم تكرار الصوت
+   8) مودال الرنين
    ============================================================ */
 function triggerAlarm(title, time24, soundValue, alarmId, repeat, soundRepeat){
   const [h, m] = time24.split(':').map(Number);
@@ -1177,7 +1271,6 @@ function triggerAlarm(title, time24, soundValue, alarmId, repeat, soundRepeat){
   overlay.dataset.repeat = repeat || 'once';
   overlay.dataset.soundRepeat = soundRepeat || 'repeat';
 
-  // شغّل الصوت — التكرار أو مرة واحدة
   const mode = soundRepeat === 'once' ? 'once' : 'repeat';
   if(soundValue === 'default') startRingDefault(mode);
   else startRingCustom(soundValue, mode);
@@ -1220,7 +1313,6 @@ document.getElementById('soundFile').addEventListener('change', async (e) => {
 document.getElementById('alarmUploadBtn').addEventListener('click', () => {
   document.getElementById('soundFile').click();
 });
-
 document.getElementById('alarmPreviewBtn').addEventListener('click', () => {
   previewSound(document.getElementById('alarmSoundSelect').value);
 });
@@ -1241,7 +1333,6 @@ function renderTimer(){
   const display = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
   document.getElementById('timerDisplay').textContent = display;
 
-  // تحديث شريط العد التنازلي
   const bar = document.getElementById('timerCountdown');
   const timeEl = document.getElementById('timerCountdownTime');
   const subEl = document.getElementById('timerCountdownSub');
@@ -1300,8 +1391,128 @@ function pauseTimer(){
 function resetTimer(){ pauseTimer(); timerRemaining = 0; timerBaseSeconds = 0; renderTimer(); }
 
 /* ============================================================
-   11) الجدول الشهري
+   11) مواقيت الصلاة (جديد)
    ============================================================ */
+const PRAYER_CITIES = {
+  baghdad: { name:'بغداد', lat:33.3152, lng:44.3661 },
+  basra:   { name:'البصرة', lat:30.5085, lng:47.7804 },
+  mosul:   { name:'الموصل', lat:36.3350, lng:43.1189 },
+  erbil:   { name:'أربيل', lat:36.1911, lng:44.0092 },
+  najaf:   { name:'النجف', lat:32.0259, lng:44.3462 },
+  karbala: { name:'كربلاء', lat:32.6160, lng:44.0249 }
+};
+
+const PRAYER_METHODS = {
+  MuslimWorldLeague: () => adhan.CalculationMethod.MuslimWorldLeague(),
+  UmmAlQura:          () => adhan.CalculationMethod.UmmAlQura(),
+  Egyptian:           () => adhan.CalculationMethod.Egyptian(),
+  Karachi:            () => adhan.CalculationMethod.Karachi()
+};
+
+const PRAYER_NAMES = {
+  fajr: 'الفجر', sunrise: 'الشروق', dhuhr: 'الظهر',
+  asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء'
+};
+
+const PRAYER_ORDER = ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'];
+
+function getPrayerTimesForDate(date, cityKey, methodKey){
+  const city = PRAYER_CITIES[cityKey];
+  const coordinates = new adhan.Coordinates(city.lat, city.lng);
+  const params = PRAYER_METHODS[methodKey]();
+  // ضبط المنطقة الزمنية للعراق (UTC+3)
+  params.timeZone = 'Asia/Baghdad';
+  return new adhan.PrayerTimes(coordinates, date, params);
+}
+
+function updatePrayerTimes(){
+  const cityKey = document.getElementById('prayerCitySelect').value;
+  const methodKey = document.getElementById('prayerMethodSelect').value;
+  const city = PRAYER_CITIES[cityKey];
+  const now = new Date();
+
+  let times;
+  try{
+    times = getPrayerTimesForDate(now, cityKey, methodKey);
+  }catch(e){
+    console.error('خطأ في حساب مواقيت الصلاة:', e);
+    document.getElementById('prayerGrid').innerHTML =
+      '<div class="empty">تعذر حساب مواقيت الصلاة — تأكد من اتصالك بالإنترنت لتحميل المكتبة.</div>';
+    return;
+  }
+
+  // تحديث اسم الموقع والشارة
+  document.getElementById('prayerLocationDisplay').textContent = city.name;
+  document.getElementById('prayerMethodBadge').textContent =
+    methodKey === 'MuslimWorldLeague' ? 'رابطة العالم الإسلامي' :
+    methodKey === 'UmmAlQura' ? 'أم القرى' :
+    methodKey === 'Egyptian' ? 'مصر' : 'كراتشي';
+
+  // بناء الشبكة
+  const grid = document.getElementById('prayerGrid');
+  const prayerItems = [];
+
+  PRAYER_ORDER.forEach(key => {
+    if(key === 'sunrise') return; // لا نعرض الشروق كصلاة
+    const timeDate = times[key];
+    const h24 = timeDate.getHours();
+    const m = timeDate.getMinutes();
+    const {display} = to12Hour(h24, m);
+    prayerItems.push({key, name: PRAYER_NAMES[key], display, timeDate});
+  });
+
+  // الصلاة القادمة
+  const nowMs = now.getTime();
+  let nextPrayer = null;
+  prayerItems.forEach(p => {
+    if(p.timeDate.getTime() > nowMs){
+      if(!nextPrayer || p.timeDate.getTime() < nextPrayer.timeDate.getTime()){
+        nextPrayer = p;
+      }
+    }
+  });
+
+  // لو كل الصلوات انتهت اليوم → أول صلاة بكرا
+  if(!nextPrayer){
+    const tomorrow = new Date(now);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    try{
+      const tTimes = getPrayerTimesForDate(tomorrow, cityKey, methodKey);
+      const fajrDate = tTimes.fajr;
+      const h24 = fajrDate.getHours(), m = fajrDate.getMinutes();
+      const {display} = to12Hour(h24, m);
+      nextPrayer = {key:'fajr', name:'الفجر', display, timeDate: fajrDate};
+    }catch(e){}
+  }
+
+  // عرض الصلوات
+  grid.innerHTML = prayerItems.map(p => {
+    const isNext = nextPrayer && p.key === nextPrayer.key;
+    return `
+      <div class="prayer-item ${isNext ? 'next' : ''}">
+        <div class="p-name">${p.name}</div>
+        <div class="p-time">${p.display}</div>
+        ${isNext ? '<div class="p-extra">⏳ القادمة</div>' : ''}
+      </div>`;
+  }).join('');
+
+  // شريط الصلاة القادمة
+  if(nextPrayer){
+    const ms = nextPrayer.timeDate.getTime() - nowMs;
+    document.getElementById('prayerNextTime').textContent = formatHMS(ms);
+    document.getElementById('prayerNextName').textContent = nextPrayer.name + ' • ' + nextPrayer.display;
+  } else {
+    document.getElementById('prayerNextTime').textContent = '--:--:--';
+    document.getElementById('prayerNextName').textContent = '—';
+  }
+}
+
+/* ============================================================
+   12) التقويم الشهري (معدّل: عرض شهر كامل مع تنقل)
+   ============================================================ */
+let currentHijriYear = null;
+let currentHijriMonth = null;
+
 function fastingReason(day, month, weekday){
   const reasons = [];
   if(weekday === 1) reasons.push({emoji:'📆', label:'الاثنين'});
@@ -1321,29 +1532,72 @@ function renderHijriCalendar(){
     document.getElementById('gregTodayDisplay').textContent = 'غير متاح';
     document.getElementById('hijriCalendar').innerHTML = '';
     document.getElementById('fastCountBadge').textContent = '';
+    document.getElementById('calendarMonthTitle').textContent = '—';
     return;
   }
 
   const today = new Date(); today.setHours(0,0,0,0);
-  const hp = hijriParts(today);
-  const todayDay = hp.day, todayMonth = hp.month, todayYear = hp.year;
-  const todayWeekday = today.getDay();
-  const monthName = HIJRI_MONTHS[todayMonth - 1];
+  const hpToday = hijriParts(today);
 
-  document.getElementById('hijriMonthTitle').textContent = `${monthName} ${todayYear} هـ`;
+  if(currentHijriYear === null || currentHijriMonth === null){
+    currentHijriYear = hpToday.year;
+    currentHijriMonth = hpToday.month;
+  }
+
+  // معلومات اليوم
+  const todayWeekday = today.getDay();
+  const monthName = HIJRI_MONTHS[currentHijriMonth - 1];
   document.getElementById('weekdayDisplay').textContent = fmtWeek(today);
-  document.getElementById('hijriTodayDisplay').textContent = `${todayDay} ${monthName} ${todayYear} هـ`;
+  document.getElementById('hijriTodayDisplay').textContent =
+    `${hpToday.day} ${HIJRI_MONTHS[hpToday.month - 1]} ${hpToday.year} هـ`;
   document.getElementById('gregTodayDisplay').textContent = fmtGreg(today);
 
-  const day1Weekday = ((todayWeekday - (todayDay - 1)) % 7 + 7) % 7;
+  // عنوان الشهر في التنقل
+  document.getElementById('calendarMonthTitle').textContent =
+    `${monthName} ${currentHijriYear} هـ`;
 
+  // إيجاد أول يوم من الشهر المطلوب
+  // نبحث عن تاريخ ميلادي يوافق اليوم الأول من الشهر الهجري المطلوب
+  let firstDayOfMonth = null;
+  const searchStart = new Date(today);
+  // نعود للخلف حتى نصل لبداية الشهر المطلوب
+  for(let i = 0; i < 60; i++){
+    const d = new Date(today);
+    d.setDate(d.getDate() - i);
+    const hp = hijriParts(d);
+    if(hp.year === currentHijriYear && hp.month === currentHijriMonth && hp.day === 1){
+      firstDayOfMonth = d;
+      break;
+    }
+  }
+  // لو ما لقينا (شهر قديم جداً) نبحث للأمام
+  if(!firstDayOfMonth){
+    for(let i = 0; i < 60; i++){
+      const d = new Date(today);
+      d.setDate(d.getDate() + i);
+      const hp = hijriParts(d);
+      if(hp.year === currentHijriYear && hp.month === currentHijriMonth && hp.day === 1){
+        firstDayOfMonth = d;
+        break;
+      }
+    }
+  }
+  if(!firstDayOfMonth){
+    document.getElementById('hijriCalendar').innerHTML = '<tr><td class="empty">لا يمكن عرض هذا الشهر</td></tr>';
+    return;
+  }
+
+  const day1Weekday = firstDayOfMonth.getDay();
+
+  // حساب عدد أيام الشهر
   let daysInMonth = 29;
   for(let testDay = 30; testDay >= 29; testDay--){
-    const testDate = new Date(today);
-    testDate.setDate(today.getDate() + (testDay - todayDay));
+    const testDate = new Date(firstDayOfMonth);
+    testDate.setDate(testDate.getDate() + (testDay - 1));
     const thp = hijriParts(testDate);
-    if(thp.month === todayMonth && thp.year === todayYear){
-      daysInMonth = testDay; break;
+    if(thp.month === currentHijriMonth && thp.year === currentHijriYear){
+      daysInMonth = testDay;
+      break;
     }
   }
 
@@ -1358,11 +1612,12 @@ function renderHijriCalendar(){
   for(let i = 0; i < startCol; i++) html += '<td class="empty"></td>';
 
   let col = startCol, fastingCount = 0;
+  const isCurrentMonth = (currentHijriYear === hpToday.year && currentHijriMonth === hpToday.month);
 
   for(let d = 1; d <= daysInMonth; d++){
     const weekday = (day1Weekday + d - 1) % 7;
-    const reasons = fastingReason(d, todayMonth, weekday);
-    const isToday = d === todayDay;
+    const reasons = fastingReason(d, currentHijriMonth, weekday);
+    const isToday = isCurrentMonth && d === hpToday.day;
     const cls = [];
     if(reasons.length){ cls.push('fasting'); fastingCount++; }
     if(isToday) cls.push('today');
@@ -1386,8 +1641,16 @@ function renderHijriCalendar(){
   document.getElementById('fastCountBadge').textContent = `${fastingCount} يوم صيام مسنون`;
 }
 
+function changeMonth(delta){
+  if(!dateAllowed) return;
+  currentHijriMonth += delta;
+  if(currentHijriMonth < 1){ currentHijriMonth = 12; currentHijriYear--; }
+  if(currentHijriMonth > 12){ currentHijriMonth = 1; currentHijriYear++; }
+  renderHijriCalendar();
+}
+
 /* ============================================================
-   12) المناسبات
+   13) المناسبات
    ============================================================ */
 const EVENTS = [
   { m:1,  d:1,  name:'رأس السنة الهجرية',            icon:'🌙' },
@@ -1425,7 +1688,7 @@ function renderEvents(){
 }
 
 /* ============================================================
-   13) تعبئة القوائم
+   14) تعبئة القوائم
    ============================================================ */
 function populateTimeSelects(){
   const ah = document.getElementById('alarmHour');
@@ -1477,7 +1740,6 @@ document.addEventListener('click', (e) => {
   const btn = e.target.closest('button[data-step]');
   if(btn){ handleStep(btn); return; }
 
-  // تكرار الموعد للمنبه
   const rchip = e.target.closest('#alarmRepeatOptions .repeat-chip');
   if(rchip){
     document.querySelectorAll('#alarmRepeatOptions .repeat-chip').forEach(c => c.classList.remove('active'));
@@ -1485,28 +1747,21 @@ document.addEventListener('click', (e) => {
     document.getElementById('alarmWeekdays').style.display = rchip.dataset.repeat === 'custom' ? 'flex' : 'none';
     return;
   }
-
-  // أيام محددة
   const wdchip = e.target.closest('#alarmWeekdays .weekday-chip');
   if(wdchip){ wdchip.classList.toggle('active'); return; }
 
-  // تكرار الصوت للمنبه
   const srchipA = e.target.closest('#alarmSoundRepeatOptions .repeat-chip');
   if(srchipA){
     document.querySelectorAll('#alarmSoundRepeatOptions .repeat-chip').forEach(c => c.classList.remove('active'));
     srchipA.classList.add('active');
     return;
   }
-
-  // تكرار الموعد للمؤقت
   const tchip = e.target.closest('#timerRepeatOptions .repeat-chip');
   if(tchip){
     document.querySelectorAll('#timerRepeatOptions .repeat-chip').forEach(c => c.classList.remove('active'));
     tchip.classList.add('active');
     return;
   }
-
-  // تكرار الصوت للمؤقت
   const srchipT = e.target.closest('#timerSoundRepeatOptions .repeat-chip');
   if(srchipT){
     document.querySelectorAll('#timerSoundRepeatOptions .repeat-chip').forEach(c => c.classList.remove('active'));
@@ -1516,12 +1771,30 @@ document.addEventListener('click', (e) => {
 });
 
 /* ============================================================
-   14) التهيئة
+   15) تنزيل الموقع كملف HTML
+   ============================================================ */
+document.getElementById('downloadSiteBtn').addEventListener('click', () => {
+  const htmlContent = document.documentElement.outerHTML;
+  const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'alarm-site.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  flashAlert('✅ تم تنزيل الموقع كملف HTML');
+});
+
+/* ============================================================
+   16) التهيئة
    ============================================================ */
 function refreshDayData(){
   renderDates();
   renderHijriCalendar();
   renderEvents();
+  updatePrayerTimes();
 }
 
 async function init(){
@@ -1542,6 +1815,7 @@ async function init(){
     checkAlarms(now);
     updateNextAlarmBadge();
     updateAlarmCountdown();
+    updatePrayerTimes();
   }, 1000);
 
   setInterval(refreshDayData, 60000);
@@ -1577,8 +1851,17 @@ document.getElementById('resetTimerBtn').addEventListener('click', resetTimer);
 document.getElementById('calendarType').addEventListener('change', (e) => {
   currentCalendar = e.target.value;
   initDateFormatters();
+  // إعادة تعيين الشهر الحالي
+  currentHijriYear = null;
+  currentHijriMonth = null;
   refreshDayData();
 });
+
+document.getElementById('prevMonthBtn').addEventListener('click', () => changeMonth(-1));
+document.getElementById('nextMonthBtn').addEventListener('click', () => changeMonth(1));
+
+document.getElementById('prayerCitySelect').addEventListener('change', updatePrayerTimes);
+document.getElementById('prayerMethodSelect').addEventListener('change', updatePrayerTimes);
 
 init();
 </script>
